@@ -44,7 +44,7 @@ namespace MetaphysicsIndustries.Solus.Functions
 {
     /// <summary>
     /// We consider functions as sets of ordered pairs, such that the first
-    /// item of each pair is unique among all of the pairs. We define the
+    /// item of each pair is unique among all first elements. We define the
     /// domain of the function as the set of first items of all pairs. We
     /// define the codomain as the set of second items from all pairs.
     /// </summary>
@@ -80,6 +80,11 @@ namespace MetaphysicsIndustries.Solus.Functions
         public abstract string Name { get; }
 
         public abstract IReadOnlyList<Parameter> Parameters { get; }
+        // TODO: variadic functions can be modeled as functions taking a
+        //  single argument from the union of several cartesian products.
+        //  e.g. A function that takes two or more reals has a domain of
+        //  Union(ℝ^2, ℝ^3, ℝ^4, ...). Function restriction can then be used
+        //  to select the exact number of arguments.
         public virtual bool IsVariadic => false;
         public virtual ISet VariadicParameterType => null;
 
