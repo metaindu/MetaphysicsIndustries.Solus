@@ -699,8 +699,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                         throw new TypeException(
                             null,
                             $"Wrong argument type at index {i}: " +
-                            $"expected {argType.DisplayName} " +
-                            $"but got {argResultTypes[i].DisplayName}");
+                            $"expected {argResultTypes[i].DisplayName} " +
+                            $"but got {argType.DisplayName}");
                     }
             }
             else if (ft is MultiplicationOperation.MultiplicationFunctionType mft)
