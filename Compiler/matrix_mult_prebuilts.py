@@ -18,20 +18,21 @@ with open(outpath, 'w') as f:
     for i in range(MAX):
         for j in range(MAX):
             for k in range(MAX):
-                f.write(f'    public static void MatrixMult{i+1}{j+1}{k+1}(float[,] a, float[,] b, float[,] c)\n')
+                f.write(f'    public static float[,] MatrixMult{i+1}{j+1}{k+1}(float[,] a, float[,] b, float[,] c)\n')
                 f.write('    {\n')
                 for ii in range(i+1):
                     for kk in range(k+1):
-                        f.write(f'        c[{ii},{kk}] = ') 
+                        f.write(f'        c[{ii},{kk}] = ')
                         for jj in range(j+1):
                             if jj != 0:
                                 f.write(' + ')
                             f.write(f'a[{ii}, {jj}] * b[{jj}, {kk}]')
                         f.write(';\n')
+                f.write('        return c;\n')
                 f.write('    }\n')
                 f.write('\n')
 
-    f.write(f'    public static Action<float[,], float[,], float[,]> Get(int m, int n, int p)\n')
+    f.write(f'    public static Func<float[,], float[,], float[,], float[,]> Get(int m, int n, int p)\n')
     f.write('    {\n')
     f.write(f'        if (m < 1 || m > {MAX}) throw new ArgumentOutOfRangeException(nameof(m));\n')
     f.write(f'        if (n < 1 || n > {MAX}) throw new ArgumentOutOfRangeException(nameof(n));\n')
