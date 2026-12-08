@@ -304,6 +304,15 @@ namespace MetaphysicsIndustries.Solus.Expressions
             int i;
             if (f is MultiplicationOperation)
             {
+                if (args.Count < 2)
+                {
+                    if (throws)
+                        throw new ArgumentException(
+                            $"Wrong number of arguments; expected 2+, " +
+                            $"got {args.Count}");
+                    return false;
+                }
+
                 var hasMatrix = false;
                 var hasVector = false;
                 var hasScalar = false;

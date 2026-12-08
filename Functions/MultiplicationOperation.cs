@@ -39,6 +39,7 @@ namespace MetaphysicsIndustries.Solus.Functions
 
         public override bool IsVariadic => true;
         public override IReadOnlyList<Parameter> Parameters { get; } = new List<Parameter>();
+        public override ISet VariadicParameterType => Reals.Value;
 
         public OperationPrecedence Precedence => OperationPrecedence.Multiplication;
         public override bool IsCommutative => true;
@@ -62,30 +63,20 @@ namespace MetaphysicsIndustries.Solus.Functions
             ISet scalarType = null;
             int i;
 
-            void PopulateRank(int rank)
-            {
-                while (rv.Count < rank) rv.Add([]);
-            }
+            rv.Add(new());
+            rv.Add(new());
+            rv.Add(new());
 
             for (i = 0; i < arguments.Count; i++)
             {
                 var arg = arguments[i];
                 var argType = arg.GetResultType(env);
                 if (argType.IsSubsetOf(Reals.Value))
-                {
-                    PopulateRank(0);
                     rv[0].Add(arg);
-                }
                 else if (argType.IsSubsetOf(AllVectors.Value))
-                {
-                    PopulateRank(1);
                     rv[1].Add(arg);
-                }
                 else if (argType.IsSubsetOf(AllMatrices.Value))
-                {
-                    PopulateRank(2);
                     rv[2].Add(arg);
-                }
                 else
                 {
                     throw new TypeException(

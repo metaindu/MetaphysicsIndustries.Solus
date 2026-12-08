@@ -152,10 +152,10 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
                 //     return true;
-                // case AdditionOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
-                //     if (!rv) return false;
-                //     return true;
+                case AdditionOperation ff:
+                    rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                    if (!rv) return false;
+                    return true;
                 // case ArccosecantFunction ff:
                 //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
@@ -300,10 +300,10 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
                 //     return true;
-                // case MultiplicationOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
-                //     if (!rv) return false;
-                //     return true;
+                case MultiplicationOperation ff:
+                    rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                    if (!rv) return false;
+                    return true;
                 // case NaturalLogarithmFunction ff:
                 //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
@@ -422,7 +422,16 @@ namespace MetaphysicsIndustries.Solus.Expressions
         public bool IsWellFormedFunctionCall(AdditionOperation ff,
             List<Expression> args, bool throws = true)
         {
-            throw new NotImplementedException();
+            if (args.Count < 2)
+            {
+                if (throws)
+                    throw new TypeException(
+                        $"Wrong number of arguments; " +
+                        $"expected 2+, got {args.Count}");
+                return false;
+            }
+
+            return true;
         }
 
         public bool IsWellFormedFunctionCall(ArccosecantFunction ff,
@@ -668,7 +677,105 @@ namespace MetaphysicsIndustries.Solus.Expressions
         public bool IsWellFormedFunctionCall(MultiplicationOperation ff,
             List<Expression> args, bool throws = true)
         {
-            throw new NotImplementedException();
+            if (args.Count < 2)
+            {
+                if (throws)
+                    throw new TypeException(
+                        $"Wrong number of arguments; " +
+                        $"expected 2+, got {args.Count}");
+                return false;
+            }
+
+            int i;
+            for (i = 1; i < args.Count; i++)
+            {
+                var t1 = args[i - 1];
+                var t2 = args[i];
+                if (t1.IsIsLiteral() && t2.IsIsLiteral())
+                {
+                    var v1 = ((Literal)t1).Value;
+                    var v2 = ((Literal)t2).Value;
+                    if (v1.IsIsMatrix(null))
+                    {
+                        if (v2.IsIsMatrix(null))
+                        {
+                            var m1 = v1.ToMatrix();
+                            var m2 = v2.ToMatrix();
+                            if (m1.ColumnCount != m2.RowCount)
+                            {
+                                if (throws)
+                                    throw new TypeException(
+                                        $"Matrix sizes don't match; " +
+                                        $"{m1.ColumnCount} vs {m2.RowCount}");
+                                return false;
+                            }
+                        }
+                        else if (v2.IsIsVector(null))
+                        {
+                            var m1 = v1.ToMatrix();
+                            var m2 = v2.ToVector();
+                            if (m1.ColumnCount != m2.Length)
+                            {
+                                if (throws)
+                                    throw new TypeException(
+                                        $"Matrix and vector sizes " +
+                                        $"don't match; {m1.ColumnCount} vs" +
+                                        $" {m2.Length}");
+                                return false;
+                            }
+                        }
+                        else if (v2.IsIsScalar(null))
+                        {
+                        }
+                        else
+                        {
+                            throw new NotImplementedException();
+                        }
+                    }
+                    else if (v1.IsIsVector(null))
+                    {
+                        if (v2.IsIsMatrix(null))
+                        {
+                            throw new NotImplementedException();
+                        }
+                        else if (v2.IsIsVector(null))
+                        {
+                            throw new ArgumentException(
+                                "Cannot multiply vector times vector");
+                        }
+                        else if (v2.IsIsScalar(null))
+                        {
+                        }
+                        else
+                        {
+                            throw new NotImplementedException();
+                        }
+                    }
+                    else if (v1.IsIsScalar(null))
+                    {
+                        if (v2.IsIsMatrix(null))
+                        {
+                        }
+                        else if (v2.IsIsVector(null))
+                        {
+                        }
+                        else if (v2.IsIsScalar(null))
+                        {
+                        }
+                        else
+                        {
+                            throw new NotImplementedException();
+                        }
+                    }
+                    else
+                    {
+                        throw new NotImplementedException();
+                    }
+
+                }
+            }
+
+            return true;
         }
 
         public bool IsWellFormedFunctionCall(NaturalLogarithmFunction ff,

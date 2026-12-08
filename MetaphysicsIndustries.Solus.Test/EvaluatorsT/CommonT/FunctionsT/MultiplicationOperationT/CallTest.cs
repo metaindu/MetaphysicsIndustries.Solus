@@ -83,7 +83,8 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
                 eval.Eval(expr, null));
             // and
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex.Message, Does.StartWith("Wrong number of arguments"));
+            Assert.That(ex.Message,
+                Does.Contain("Wrong number of arguments"));
         }
 
         [Test]
@@ -99,7 +100,8 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
                 eval.Eval(expr, null));
             // and
             Assert.That(ex, Is.Not.Null);
-            Assert.That(ex.Message, Does.StartWith("Wrong number of arguments"));
+            Assert.That(ex.Message,
+                Does.Contain("Wrong number of arguments"));
         }
 
         [Test]

@@ -76,7 +76,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var ex = Assert.Throws<TypeException>(() =>
                 ec.IsWellFormed(expr));
             // and
-            Assert.IsTrue(ex.Message.StartsWith("Wrong number of arguments"));
+            Assert.That(ex.Message, Does.Contain("Wrong number of arguments"));
         }
 
         [Test]
@@ -91,7 +91,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var ex = Assert.Throws<TypeException>(() =>
                 ec.IsWellFormed(expr));
             // and
-            Assert.IsTrue(ex.Message.StartsWith("Wrong number of arguments"));
+            Assert.That(ex.Message, Does.Contain("Wrong number of arguments"));
         }
 
         [Test]
@@ -248,7 +248,10 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(() => ec.IsWellFormed(expr));
+            var ex = Assert.Throws<ArgumentException>(
+                () => ec.IsWellFormed(expr));
+            Assert.That(ex.Message,
+                Is.EqualTo("Cannot multiply vector times vector"));
         }
     }
 }

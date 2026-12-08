@@ -90,8 +90,12 @@ namespace MetaphysicsIndustries.Solus.Functions
 
         public ISet GetParameterType(int i)
         {
+            if (i < 0)
+                throw new ArgumentOutOfRangeException(nameof(i));
             if (IsVariadic)
                 return VariadicParameterType;
+            if (i >= Parameters.Count)
+                throw new ArgumentOutOfRangeException(nameof(i));
             return Parameters[i].Type;
         }
 
