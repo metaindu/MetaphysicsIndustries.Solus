@@ -43,7 +43,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(
+            Assert.Throws<IllFormedException>(
                 () => ec.IsWellFormed(expr));
         }
 
@@ -56,7 +56,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(
+            Assert.Throws<IllFormedException>(
                 () => ec.IsWellFormed(expr));
         }
 

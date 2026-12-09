@@ -44,7 +44,7 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
             var eval = Util.CreateEvaluator<T>();
             var expr = new FunctionCall(f, args);
             // expect
-            Assert.Throws<TypeException>(() =>
+            Assert.Throws<IllFormedException>(() =>
                 eval.Eval(expr, null));
         }
 
@@ -57,7 +57,7 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
             var eval = Util.CreateEvaluator<T>();
             var expr = new FunctionCall(f, args);
             // expect
-            Assert.Throws<TypeException>(() =>
+            Assert.Throws<IllFormedException>(() =>
                 eval.Eval(expr, null));
         }
 
@@ -75,7 +75,7 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
             var eval = Util.CreateEvaluator<T>();
             var expr = new FunctionCall(f, args);
             // expect
-            Assert.Throws<TypeException>(() =>
+            Assert.Throws<IllFormedException>(() =>
                 eval.Eval(expr, null));
         }
 

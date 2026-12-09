@@ -73,7 +73,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<TypeException>(() =>
+            var ex = Assert.Throws<IllFormedException>(() =>
                 ec.IsWellFormed(expr));
             // and
             Assert.That(ex.Message, Does.Contain("Wrong number of arguments"));
@@ -88,7 +88,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<TypeException>(() =>
+            var ex = Assert.Throws<IllFormedException>(() =>
                 ec.IsWellFormed(expr));
             // and
             Assert.That(ex.Message, Does.Contain("Wrong number of arguments"));
@@ -200,7 +200,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(() => ec.IsWellFormed(expr));
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
         }
 
         [Test]
@@ -216,7 +216,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(() => ec.IsWellFormed(expr));
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
         }
 
         [Test]
@@ -248,7 +248,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(() => ec.IsWellFormed(expr));
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
         }
 
         [Test]
@@ -264,7 +264,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            Assert.Throws<TypeException>(() => ec.IsWellFormed(expr));
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
         }
 
         [Test]
@@ -313,7 +313,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<ArgumentException>(
+            var ex = Assert.Throws<IllFormedException>(
                 () => ec.IsWellFormed(expr));
             Assert.That(ex.Message,
                 Is.EqualTo("Cannot multiply vector times vector"));

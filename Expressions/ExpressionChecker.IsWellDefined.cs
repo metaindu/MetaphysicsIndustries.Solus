@@ -696,7 +696,7 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     // containing type, such as R^N
                     if (argResultTypes[i] != argType)
                     {
-                        throw new TypeException(
+                        throw new IllDefinedException(
                             null,
                             $"Wrong argument type at index {i}: " +
                             $"expected {argType.DisplayName} " +

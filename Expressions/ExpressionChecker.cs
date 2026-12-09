@@ -66,7 +66,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     return IsWellFormed(ve, throws: throws);
             }
 
-            // throw new ArgumentException(
+            // throw new IllFormedException(
+            //     expr,
             //     $"Unknown expression type: {expr.GetType().Name}",
             //     nameof(expr));
             return true;
@@ -149,196 +150,238 @@ namespace MetaphysicsIndustries.Solus.Expressions
             switch (f)
             {
                 // case AbsoluteValueFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case AdditionOperation ff:
-                    rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                    rv = IsWellFormedFunctionCall(ff, args,  _expr: expr,
+                        throws: throws);
                     if (!rv) return false;
                     return true;
                 // case ArccosecantFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArccosineFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArccotangentFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArcsecantFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArcsineFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case Arctangent2Function ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArctangentFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case BitwiseAndOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case BitwiseOrOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CeilingFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CosecantFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CosineFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CotangentFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case DistFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case DistSqFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case DivisionOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case EqualComparisonOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ExponentOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case FactorialFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case FloorFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case GreaterThanComparisonOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case GreaterThanOrEqualComparisonOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LessThanComparisonOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LessThanOrEqualComparisonOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LoadImageFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case Log10Function ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case Log2Function ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LogarithmFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LogicalAndOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LogicalOrOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case MaximumFiniteFunction ff:
-                    rv = IsWellFormedFunctionCall(ff, args,
+                    rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
                         throws: throws);
                     if (!rv) return false;
                     return true;
                 case MaximumFunction ff:
-                    rv = IsWellFormedFunctionCall(ff, args,
+                    rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
                         throws: throws);
                     if (!rv) return false;
                     return true;
                 case MinimumFiniteFunction ff:
-                    rv = IsWellFormedFunctionCall(ff, args,
+                    rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
                         throws: throws);
                     if (!rv) return false;
                     return true;
                 case MinimumFunction ff:
-                    rv = IsWellFormedFunctionCall(ff, args,
+                    rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
                         throws: throws);
                     if (!rv) return false;
                     return true;
                 // case ModularDivision ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case MultiplicationOperation ff:
-                    rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                    rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                        throws: throws);
                     if (!rv) return false;
                     return true;
                 // case NaturalLogarithmFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case NegationOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case NotEqualComparisonOperation ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case SecantFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case SineFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case SizeFunction ff:
-                    rv = IsWellFormedFunctionCall(ff, args,
+                    rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
                         throws: throws);
                     if (!rv) return false;
                     return true;
                 // case TangentFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case UnitStepFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case UserDefinedFunction ff:
-                //     rv = IsWellFormedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellFormedFunctionCall(ff, args, _expr: expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
             }
@@ -348,7 +391,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 if (args.Count < vf.MinimumNumberOfArguments)
                 {
                     if (throws)
-                        throw new TypeException(
+                        throw new IllFormedException(
+                            expr,
                             $"Wrong number of arguments given to " +
                             $"{f.DisplayName} (expected aat least " +
                             $"{vf.MinimumNumberOfArguments} but got " +
@@ -356,11 +400,12 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     return false;
                 }
             }
-            if (!f.IsVariadic && 
+            if (!f.IsVariadic &&
                 args.Count != f.Parameters.Count)
             {
                 if (throws)
-                    throw new TypeException(
+                    throw new IllFormedException(
+                        expr,
                         $"Wrong number of arguments given to " +
                         $"{f.DisplayName} (expected {f.Parameters.Count} " +
                         $"but got {args.Count})");
@@ -414,18 +459,19 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(AbsoluteValueFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(AdditionOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count < 2)
             {
                 if (throws)
-                    throw new TypeException(
+                    throw new IllFormedException(
+                        _expr,
                         $"Wrong number of arguments; " +
                         $"expected 2+, got {args.Count}");
                 return false;
@@ -435,127 +481,127 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(ArccosecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(ArccosineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(ArccotangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(ArcsecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(ArcsineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(Arctangent2Function ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(ArctangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(BitwiseAndOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(BitwiseOrOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(CeilingFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(CosecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(CosineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(CotangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(DistFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(DistSqFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(DivisionOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(EqualComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(ExponentOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(FactorialFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(FloorFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(GreaterThanComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
@@ -568,7 +614,7 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(LessThanComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
@@ -581,48 +627,48 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(LoadImageFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(Log10Function ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(Log2Function ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(LogarithmFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(LogicalAndOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(LogicalOrOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(MaximumFiniteFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count < 1)
             {
                 if (throws)
-                    throw new ArgumentException("No arguments passed");
+                    throw new IllFormedException(_expr, "No arguments passed");
                 return false;
             }
 
@@ -630,12 +676,12 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(MaximumFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count < 1)
             {
                 if (throws)
-                    throw new ArgumentException("No arguments passed");
+                    throw new IllFormedException(_expr, "No arguments passed");
                 return false;
             }
 
@@ -643,12 +689,12 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(MinimumFiniteFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count < 1)
             {
                 if (throws)
-                    throw new ArgumentException("No arguments passed");
+                    throw new IllFormedException(_expr, "No arguments passed");
                 return false;
             }
 
@@ -656,12 +702,12 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(MinimumFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count < 1)
             {
                 if (throws)
-                    throw new ArgumentException("No arguments passed");
+                    throw new IllFormedException(_expr, "No arguments passed");
                 return false;
             }
 
@@ -669,18 +715,19 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(ModularDivision ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(MultiplicationOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count < 2)
             {
                 if (throws)
-                    throw new TypeException(
+                    throw new IllFormedException(
+                        _expr,
                         $"Wrong number of arguments; " +
                         $"expected 2+, got {args.Count}");
                 return false;
@@ -704,7 +751,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                             if (m1.ColumnCount != m2.RowCount)
                             {
                                 if (throws)
-                                    throw new TypeException(
+                                    throw new IllFormedException(
+                                        _expr,
                                         $"Matrix sizes don't match; " +
                                         $"{m1.ColumnCount} vs {m2.RowCount}");
                                 return false;
@@ -717,7 +765,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                             if (m1.ColumnCount != m2.Length)
                             {
                                 if (throws)
-                                    throw new TypeException(
+                                    throw new IllFormedException(
+                                        _expr,
                                         $"Matrix and vector sizes " +
                                         $"don't match; {m1.ColumnCount} vs" +
                                         $" {m2.Length}");
@@ -740,7 +789,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                         }
                         else if (v2.IsIsVector(null))
                         {
-                            throw new ArgumentException(
+                            throw new IllFormedException(
+                                _expr,
                                 "Cannot multiply vector times vector");
                         }
                         else if (v2.IsIsScalar(null))
@@ -779,42 +829,43 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(NaturalLogarithmFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(NegationOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(NotEqualComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(SecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(SineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(SizeFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             if (args.Count != 1)
             {
                 if (throws)
-                    throw new ArgumentException(
+                    throw new IllFormedException(
+                        _expr,
                         $"Wrong number of arguments given to " +
                         $"{ff.DisplayName} (expected 1 but got " +
                         $"{args.Count})");
@@ -825,19 +876,19 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellFormedFunctionCall(TangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(UnitStepFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellFormedFunctionCall(UserDefinedFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
             throw new NotImplementedException();
         }

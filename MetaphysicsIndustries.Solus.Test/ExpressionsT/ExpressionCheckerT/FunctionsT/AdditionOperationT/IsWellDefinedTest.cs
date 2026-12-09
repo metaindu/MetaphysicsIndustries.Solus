@@ -103,7 +103,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<TypeException>(
+            var ex = Assert.Throws<IllDefinedException>(
                 () => ec.IsWellDefined(expr, null));
             Assert.That(
                 ex.Message,
