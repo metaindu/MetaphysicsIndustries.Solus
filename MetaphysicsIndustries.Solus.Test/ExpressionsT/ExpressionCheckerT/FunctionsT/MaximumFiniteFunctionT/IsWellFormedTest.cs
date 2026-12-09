@@ -23,6 +23,7 @@
 using System;
 using MetaphysicsIndustries.Solus;
 using MetaphysicsIndustries.Solus.Evaluators;
+using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
 using MetaphysicsIndustries.Solus.Values;
@@ -168,7 +169,7 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<ArgumentException>(
+            var ex = Assert.Throws<IllFormedException>(
                 () => ec.IsWellFormed(expr));
             // and
             Assert.That(ex.Message, Is.EqualTo("No arguments passed"));

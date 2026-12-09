@@ -23,6 +23,7 @@
 using System;
 using MetaphysicsIndustries.Solus;
 using MetaphysicsIndustries.Solus.Evaluators;
+using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
 using MetaphysicsIndustries.Solus.Values;
@@ -196,7 +197,7 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
             var eval = Util.CreateEvaluator<T>();
             var expr = new FunctionCall(f, args);
             // expect
-            var ex = Assert.Throws<ArgumentException>(
+            var ex = Assert.Throws<IllFormedException>(
                 () => eval.Eval(expr, null));
             // and
             Assert.That(ex.Message, Is.EqualTo("No arguments passed"));

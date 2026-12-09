@@ -1,4 +1,17 @@
 vector and matrix arithmetic
+    - compiled
+    - >>> transpose(m:MatrixM3x3) := [m[0,0],m[1,0],m[2,0];m[0,1],m[1,1],m[2,1];m[0,2],m[1,2],m[2,2]]
+      transpose(m) := [ m[0, 0], m[1, 0], m[2, 0]; m[0, 1], m[1, 1], m[2, 1]; m[0, 2], m[1, 2], m[2, 2]]
+      >>> transpose([1,2,3;4,5,6;7,8,9])
+      [1, 4, 7; 2, 5, 8; 3, 6, 9]
+      >>> transpose([1,2,3])
+      There was an error with the calculation: Wrong number of indexes for the expression
+      ...
+    - >>> g(y:VectorR2) := [1,2]
+      g(y) := [ 1, 2]
+      >>> g(2)
+      {X:1 Y:2}
+
 should Expression.Clone be shallow or deep?
     or should it be removed altogether?
 distinguish between tensors (vectors, matrices) and simple arrays
@@ -96,3 +109,8 @@ fractals
         depends on complex numbers, and probably parametrics
     sierpinski triangle
         depends on parametrics for line segments
+function optional parameters (and default values)
+auto-unpack vector to multiple function arguments
+    f(x, y, z) := ...
+    v := [1,2,3]
+    f(v) equivalent to f(v[0], v[1], v[2]), which is f(1, 2, 3)

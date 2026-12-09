@@ -199,9 +199,13 @@ namespace MetaphysicsIndustries.Solus.Expressions
             var allArgsAreEvaluable = true;
             for (i = 0; i < Arguments.Count; i++)
             {
-                var paramTypeIsExpression =
-                    f != null &&
-                    f.GetParameterType(i).IsSubsetOf(Sets.Expressions.Value);
+                bool paramTypeIsExpression = false;
+                if (f != null)
+                {
+                    var paramType = f.GetParameterType(i);
+                    if (paramType.IsSubsetOf(Sets.Expressions.Value))
+                        paramTypeIsExpression = true;
+                }
 
                 var arg = Arguments[i];
                 var simplified = arg.Simplify(env);

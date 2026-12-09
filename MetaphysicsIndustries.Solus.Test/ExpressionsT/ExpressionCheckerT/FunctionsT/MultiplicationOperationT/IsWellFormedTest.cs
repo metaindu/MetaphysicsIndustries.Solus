@@ -22,8 +22,10 @@
 
 using System;
 using MetaphysicsIndustries.Solus.Evaluators;
+using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
+using MetaphysicsIndustries.Solus.Values;
 using NUnit.Framework;
 
 namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
@@ -71,10 +73,10 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<ArgumentException>(() =>
+            var ex = Assert.Throws<IllFormedException>(() =>
                 ec.IsWellFormed(expr));
             // and
-            Assert.IsTrue(ex.Message.StartsWith("Wrong number of arguments"));
+            Assert.That(ex.Message, Does.Contain("Wrong number of arguments"));
         }
 
         [Test]
@@ -86,10 +88,10 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var expr = new FunctionCall(f, args);
             var ec = new ExpressionChecker();
             // expect
-            var ex = Assert.Throws<ArgumentException>(() =>
+            var ex = Assert.Throws<IllFormedException>(() =>
                 ec.IsWellFormed(expr));
             // and
-            Assert.IsTrue(ex.Message.StartsWith("Wrong number of arguments"));
+            Assert.That(ex.Message, Does.Contain("Wrong number of arguments"));
         }
 
         [Test]
@@ -119,6 +121,202 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var ec = new ExpressionChecker();
             // expect
             Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void ScalarAndVectorDoesNotThrow()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(2),
+                new Literal(Vector3.UnitX),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void ScalarAndMatrixDoesNotThrow()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(2),
+                new Literal(Matrix.Identity3),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MatrixAndScalarDoesNotThrow()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity3),
+                new Literal(2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MatrixAndVectorDoesNotThrow()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity3),
+                new Literal(Vector3.UnitX),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MismatchedMatrixAndVectorThrows1()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity3),
+                new Literal(Vector2.UnitX),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MismatchedMatrixAndVectorThrows2()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(Vector3.UnitX),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MatrixAndMatrixDoesNotThrow()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity3),
+                new Literal(Matrix.Identity3),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MismatchedMatrixAndMatrixThrows1()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity3),
+                new Literal(Matrix.Identity2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void MismatchedMatrixAndMatrixThrows2()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(Matrix.Identity3),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.Throws<IllFormedException>(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void VectorAndScalarDoesNotThrow()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Vector3.UnitX),
+                new Literal(2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.DoesNotThrow(() => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void VectorAndMatrixIsNotImplemented()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Vector3.UnitX),
+                new Literal(Matrix.Identity3),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.Throws<NotImplementedException>(
+                () => ec.IsWellFormed(expr));
+        }
+
+        [Test]
+        public void VectorAndVectorThrows()
+        {
+            // given
+            var f = MultiplicationOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Vector3.UnitX),
+                new Literal(Vector3.One),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllFormedException>(
+                () => ec.IsWellFormed(expr));
+            Assert.That(ex.Message,
+                Is.EqualTo("Cannot multiply vector times vector"));
         }
     }
 }

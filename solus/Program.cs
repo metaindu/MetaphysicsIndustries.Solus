@@ -122,6 +122,7 @@ namespace solus
             var env = new SolusEnvironment();
             var varApplier = new ApplyVariablesTransform();
             IEvaluator eval = new BasicEvaluator();
+            var ec = new ExpressionChecker();
 
             var le = new LineEditor("solus");
             string line;
@@ -200,7 +201,9 @@ namespace solus
                     }
                     else if (expr != null)
                     {
+                        ec.IsWellFormed(expr);
                         var varApplied = varApplier.Transform(expr, env);
+                        ec.IsWellDefined(varApplied, env);
                         var result = eval.Simplify(varApplied, env);
                         Console.WriteLine(result);
                     }
