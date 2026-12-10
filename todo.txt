@@ -4,9 +4,7 @@ vector and matrix arithmetic
       g(y) := [ 1, 2]
       >>> g([3,4])
       {X:1 Y:2}
-    - [1,2]*0.5 --> [0.5, 1]
-      [1,2]/2 --> throws, because divide is expecting a scalar in arg 0
-      similar for "[1,2]+[3,4]" vs "[1,2]-[3,4]"
+    - similar for "[1,2]+[3,4]" vs "[1,2]-[3,4]"
       these should all be valid
     - >>> A := [1,0;0,1]
       >>> A^2 --> error

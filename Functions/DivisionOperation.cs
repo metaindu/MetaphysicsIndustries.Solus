@@ -21,6 +21,7 @@
  */
 
 using System.Collections.Generic;
+using System.Linq;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Sets;
 
@@ -52,10 +53,13 @@ namespace MetaphysicsIndustries.Solus.Functions
         public override ISet GetResultType(SolusEnvironment env,
             IEnumerable<ISet> argTypes)
         {
-            // TODO: vector divided by scalar
-            // TODO: matrix divided by scalar
+            var firstArgType = argTypes.First();
+            if (firstArgType.IsSubsetOf(AllVectors.Value) ||
+                firstArgType.IsSubsetOf(AllMatrices.Value))
+                return firstArgType;
             return Reals.Value;
         }
+
         public override IFunctionType FunctionType =>
             Sets.Functions.Get(Reals.Value, Reals.Value, Reals.Value);
     }

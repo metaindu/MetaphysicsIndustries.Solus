@@ -462,10 +462,10 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
                 //     return true;
-                // case DivisionOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
-                //     if (!rv) return false;
-                //     return true;
+                case DivisionOperation ff:
+                    rv = IsWellDefinedFunctionCall(ff, args, expr, throws: throws);
+                    if (!rv) return false;
+                    return true;
                 // case EqualComparisonOperation ff:
                 //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
@@ -929,9 +929,33 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(DivisionOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
-            throw new NotImplementedException();
+            var arg0Type = args[0].GetResultType(null);
+            if (!arg0Type.IsSubsetOf(Reals.Value) &&
+                !arg0Type.IsSubsetOf(AllVectors.Value) &&
+                !arg0Type.IsSubsetOf(AllMatrices.Value))
+            {
+                if (throws)
+                    throw new IllDefinedException(
+                        _expr,
+                        $"Argument 0 wrong type: expected Scalar or Vector " +
+                        $"or Matrix, but got {arg0Type}");
+                return false;
+            }
+
+            var arg1Type = args[1].GetResultType(null);
+            if (!arg1Type.IsSubsetOf(Reals.Value))
+            {
+                if (throws)
+                    throw new IllDefinedException(
+                        _expr,
+                        $"Argument 0 wrong type: expected Scalar " +
+                        $"but got {arg0Type}");
+                return false;
+            }
+
+            return true;
         }
 
         public bool IsWellDefinedFunctionCall(EqualComparisonOperation ff,

@@ -232,11 +232,38 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(DivisionOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            var x = args[0].ToNumber().Value;
             var y = args[1].ToNumber().Value;
             if (y == 0)
                 throw new OperandException("Division by zero");
-            return (x / y).ToNumber();
+
+            if (args[0].IsIsScalar(env))
+            {
+                var x = args[0].ToNumber().Value;
+                return (x / y).ToNumber();
+            }
+
+            if (args[0].IsIsVector(env))
+            {
+                var x = args[0].ToVector();
+                var n = x.Length;
+                var values = new float[n];
+                for (var i = 0; i < n; i++)
+                    values[i] = x[i].ToFloat() / y;
+                return new Vector(values);
+            }
+
+            if (args[0].IsIsMatrix(env))
+            {
+                var x = args[0].ToMatrix();
+                var values = new float[x.RowCount, x.ColumnCount];
+                for (var r = 0; r < x.RowCount; r++)
+                for (var c = 0; c < x.ColumnCount; c++)
+                    values[r, c] = x[r, c].ToFloat() / y;
+                return new Matrix(values);
+            }
+
+            throw new InvalidOperationException(
+                $"Unrecognized argument type: {args[0].GetMathType()}");
         }
 
         public IMathObject CallFunction(EqualComparisonOperation f,
