@@ -752,7 +752,31 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(NegationOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            return (-args[0].ToNumber().Value).ToNumber();
+            var arg = args[0];
+            if (arg.IsIsScalar(env))
+                return (-arg.ToNumber().Value).ToNumber();
+
+            if (arg.IsIsVector(env))
+            {
+                var v = arg.ToVector();
+                var values = new float[v.Length];
+                for (int i = 0; i < v.Length; i++)
+                    values[i] = -v[i].ToNumber().Value;
+                return new Vector(values);
+            }
+
+            if (arg.IsIsMatrix(env))
+            {
+                var m = arg.ToMatrix();
+                var values = new float[m.RowCount, m.ColumnCount];
+                for (int r = 0; r < m.RowCount; r++)
+                for (int c = 0; c < m.ColumnCount; c++)
+                    values[r, c] = -m[r, c].ToNumber().Value;
+                return new Matrix(values);
+            }
+
+            throw new InvalidOperationException(
+                $"Unrecognized argument type: {arg.GetMathType()}");
         }
 
         public IMathObject CallFunction(NotEqualComparisonOperation f,

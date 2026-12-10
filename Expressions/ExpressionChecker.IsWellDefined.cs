@@ -554,10 +554,11 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
                 //     return true;
-                // case NegationOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
-                //     if (!rv) return false;
-                //     return true;
+                case NegationOperation ff:
+                    rv = IsWellDefinedFunctionCall(ff, args, expr,
+                        throws: throws);
+                    if (!rv) return false;
+                    return true;
                 // case NotEqualComparisonOperation ff:
                 //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
                 //     if (!rv) return false;
@@ -1167,9 +1168,22 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(NegationOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, Expression _expr, bool throws = true)
         {
-            throw new NotImplementedException();
+            var argType = args[0].GetResultType(null);
+            if (!argType.IsSubsetOf(Reals.Value) &&
+                !argType.IsSubsetOf(AllVectors.Value) &&
+                !argType.IsSubsetOf(AllMatrices.Value))
+            {
+                if (throws)
+                    throw new IllDefinedException(
+                        _expr,
+                        $"Argument 0 wrong type: expected Scalar or Vector " +
+                        $"or Matrix, but got {argType}");
+                return false;
+            }
+
+            return true;
         }
 
         public bool IsWellDefinedFunctionCall(NotEqualComparisonOperation ff,
