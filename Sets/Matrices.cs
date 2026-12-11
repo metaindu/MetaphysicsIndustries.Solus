@@ -24,6 +24,9 @@ using System.Collections.Generic;
 
 namespace MetaphysicsIndustries.Solus.Sets
 {
+    /// <summary>
+    /// A set of all matrices of a given size
+    /// </summary>
     public class Matrices : ISet
     {
         protected static readonly List<List<Matrices>> sets =
@@ -75,11 +78,16 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool IsSupersetOf(ISet other) =>
             other == this ||
             other.IsSubsetOf(this);
-        public bool IsSubsetOf(ISet other) =>
-            other == this ||
-            other is AllMatrices ||
-            other is Tensors ||
-            other is MathObjects;
+
+        public bool IsSubsetOf(ISet other)
+        {
+            if (other is SquareMatrices)
+                return RowCount == ColumnCount;
+            return other == this ||
+                   other is AllMatrices ||
+                   other is Tensors ||
+                   other is MathObjects;
+        }
 
         public bool? IsScalar(SolusEnvironment env) => false;
         public bool? IsBoolean(SolusEnvironment env) => false;
@@ -101,6 +109,9 @@ namespace MetaphysicsIndustries.Solus.Sets
         public string DisplayName => $"Matrix({RowCount}, {ColumnCount})";
     }
 
+    /// <summary>
+    /// The set of all matrices of any size
+    /// </summary>
     public class AllMatrices : ISet
     {
         public static readonly AllMatrices Value = new AllMatrices();
@@ -140,5 +151,54 @@ namespace MetaphysicsIndustries.Solus.Sets
         public string DocString =>
             "The set of all matrices of any size";
         public string DisplayName => "Matrix";
+    }
+
+    /// <summary>
+    /// The set of all square matrices of any size
+    /// </summary>
+    public class SquareMatrices : ISet
+    {
+        public static readonly SquareMatrices Value = new SquareMatrices();
+
+        protected SquareMatrices()
+        {
+        }
+
+        public bool Contains(IMathObject mo)
+        {
+            if (!AllMatrices.Value.Contains(mo))
+                return false;
+            var m = mo.ToMatrix();
+            return m.RowCount > 0 && m.ColumnCount > 0 &&
+                   m.RowCount == m.ColumnCount;
+        }
+
+        public bool IsSupersetOf(ISet other) =>
+            other == this ||
+            other.IsSubsetOf(this);
+        public bool IsSubsetOf(ISet other) =>
+            other is SquareMatrices ||
+            other is AllMatrices ||
+            other is Tensors ||
+            other is MathObjects;
+
+        public bool? IsScalar(SolusEnvironment env) => false;
+        public bool? IsBoolean(SolusEnvironment env) => false;
+        public bool? IsVector(SolusEnvironment env) => false;
+        public bool? IsMatrix(SolusEnvironment env) => false;
+        public int? GetTensorRank(SolusEnvironment env) => null;
+        public bool? IsString(SolusEnvironment env) => false;
+        public int? GetDimension(SolusEnvironment env, int index) => null;
+        public int[] GetDimensions(SolusEnvironment env) => null;
+        public int? GetVectorLength(SolusEnvironment env) => null;
+        public bool? IsInterval(SolusEnvironment env) => false;
+        public bool? IsFunction(SolusEnvironment env) => false;
+        public bool? IsExpression(SolusEnvironment env) => false;
+        public bool? IsSet(SolusEnvironment env) => true;
+        public bool IsConcrete => true;
+
+        public string DocString =>
+            "The set of square matrices of any size";
+        public string DisplayName => "Matrix(N,N)";
     }
 }
