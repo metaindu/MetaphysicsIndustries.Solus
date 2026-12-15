@@ -45,6 +45,12 @@ namespace MetaphysicsIndustries.Solus.Values
         {
         }
 
+        public static readonly Matrix Identity1 =
+            new Matrix(new float[,]
+            {
+                { 1 },
+            });
+
         public static readonly Matrix Identity2 =
             new Matrix(new float[,]
             {
@@ -68,6 +74,21 @@ namespace MetaphysicsIndustries.Solus.Values
                 { 0, 0, 1, 0 },
                 { 0, 0, 0, 1 }
             });
+
+        public static Matrix Identity(int size)
+        {
+            if (size < 1)
+                throw new ArgumentException("size must be positive");
+            if (size == 1) return Matrix.Identity1;
+            if (size == 2) return Matrix.Identity2;
+            if (size == 3) return Matrix.Identity3;
+            if (size == 4) return Matrix.Identity4;
+            var m = new float[size, size];
+            int i;
+            for (i = 0; i < size; i++)
+                m[i, i] = 1;
+            return new Matrix(m);
+        }
 
         public static Matrix Zero(int rowCount, int columnCount) =>
             new Matrix(new float[rowCount, columnCount]);
