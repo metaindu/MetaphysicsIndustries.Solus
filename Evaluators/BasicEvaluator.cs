@@ -153,6 +153,8 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                     return CallFunction(ff, args, env);
                 case LogicalOrOperation ff:
                     return CallFunction(ff, args, env);
+                case MatrixInverseFunction ff:
+                    return CallFunction(ff, args, env);
                 case MaximumFiniteFunction ff:
                     return CallFunction(ff, args, env);
                 case MaximumFunction ff:

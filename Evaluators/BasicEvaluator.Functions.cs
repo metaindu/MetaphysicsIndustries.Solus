@@ -490,6 +490,46 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return (x || y).ToBoolean();
         }
 
+        public Expression CallFunction(MatrixInverseFunction ff, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            var src = args[0].ToMatrix();
+            int rr = src.RowCount;
+            int cc = src.ColumnCount;
+            int ccc = cc * 2;
+            var m = new float[rr, ccc];
+            int r, c;
+            for (r = 0; r < rr; r++)
+            for (c = 0; c < cc; c++)
+                m[r, c] = src[r, c].ToNumber().Value;
+            for (r = 0; r < rr; r++)
+                m[r, r + cc] = 1;
+            int r0 = 0;
+            for (c = 0; c < cc; c++)
+            {
+                var s = m[r0, c];
+                // TODO: DivideByZero check
+                int c2;
+                for (c2 = 0; c2 < ccc; c2++)
+                    m[r0, c2] /= s;
+                for (r = 0; r < rr; r++)
+                {
+                    if (r == r0) continue;
+                    var t = m[r, c];
+                    for (c2 = c; c2 < ccc; c2++)
+                        m[r, c2] -= t * m[r0, c2];
+                }
+
+                r0++;
+            }
+
+            var rv = new float[rr, cc];
+            for (r = 0; r < rr; r++)
+            for (c = 0; c < cc; c++)
+                rv[r, c] = m[r, c + cc];
+            return new Literal(new Matrix(rv));
+        }
+
         public IMathObject CallFunction(MaximumFiniteFunction f,
             IMathObject[] args, SolusEnvironment env)
         {
