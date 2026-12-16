@@ -92,6 +92,7 @@ namespace MetaphysicsIndustries.Solus
                 IsWellDefinedFunction.Value,
                 IsWellFormedFunction.Value,
                 MatrixInverseFunction.Value,
+                DeterminantFunction.Value,
             };
 
             foreach (var func in functions)

@@ -52,13 +52,14 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 {
                     sum += arg.ToNumber().Value;
                 }
+
                 return sum.ToNumber();
             }
 
             if (type is Vectors vs)
             {
                 var N = vs.Dimension;
-                int i,j;
+                int i, j;
                 var result = new float[N];
                 for (j = 0; j < N; j++)
                     result[j] = 0;
@@ -212,6 +213,81 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             var v = ((VariableAccess)args[1]).VariableName;
             return derive.Transform(expr, new VariableTransformArgs(v));
         }
+
+        public Expression CallFunction(DeterminantFunction ff, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            var m = args[0].ToMatrix();
+            int rr = m.RowCount;
+            int cc = m.ColumnCount;
+            if (rr < 1)
+                throw new ArgumentException(
+                    "Matrix must have positive dimensions");
+            if (rr != cc)
+                throw new ArgumentException(
+                    "Argument must be a square matrix");
+            if (rr == 1)
+                return new Literal(m[0, 0]);
+            if (rr == 2)
+            {
+                var a = m[0, 0].ToNumber().Value;
+                var b = m[0, 1].ToNumber().Value;
+                var c = m[1, 0].ToNumber().Value;
+                var d = m[1, 1].ToNumber().Value;
+                return new Literal(a * d - b * c);
+            }
+
+            if (rr == 3)
+            {
+                var a = m[0, 0].ToNumber().Value;
+                var b = m[0, 1].ToNumber().Value;
+                var c = m[0, 2].ToNumber().Value;
+                var d = m[1, 0].ToNumber().Value;
+                var e = m[1, 1].ToNumber().Value;
+                var f = m[1, 2].ToNumber().Value;
+                var g = m[2, 0].ToNumber().Value;
+                var h = m[2, 1].ToNumber().Value;
+                var i = m[2, 2].ToNumber().Value;
+                return new Literal(a * e * i + b * f * g + c * d * h
+                                   - c * e * g - b * d * i - a * f * h);
+            }
+
+            if (rr == 4)
+            {
+                var m00 = m[0, 0].ToNumber().Value;
+                var m01 = m[0, 1].ToNumber().Value;
+                var m02 = m[0, 2].ToNumber().Value;
+                var m03 = m[0, 3].ToNumber().Value;
+                var m10 = m[0, 0].ToNumber().Value;
+                var m11 = m[1, 1].ToNumber().Value;
+                var m12 = m[1, 2].ToNumber().Value;
+                var m13 = m[1, 3].ToNumber().Value;
+                var m20 = m[2, 0].ToNumber().Value;
+                var m21 = m[2, 1].ToNumber().Value;
+                var m22 = m[2, 2].ToNumber().Value;
+                var m23 = m[2, 3].ToNumber().Value;
+                var m30 = m[3, 0].ToNumber().Value;
+                var m31 = m[3, 1].ToNumber().Value;
+                var m32 = m[3, 2].ToNumber().Value;
+                var m33 = m[3, 3].ToNumber().Value;
+                return new Literal(
+                    m03 * m12 * m21 * m30 - m02 * m13 * m21 * m30 -
+                    m03 * m11 * m22 * m30 + m01 * m13 * m22 * m30 +
+                    m02 * m11 * m23 * m30 - m01 * m12 * m23 * m30 -
+                    m03 * m12 * m20 * m31 + m02 * m13 * m20 * m31 +
+                    m03 * m10 * m22 * m31 - m00 * m13 * m22 * m31 -
+                    m02 * m10 * m23 * m31 + m00 * m12 * m23 * m31 +
+                    m03 * m11 * m20 * m32 - m01 * m13 * m20 * m32 -
+                    m03 * m10 * m21 * m32 + m00 * m13 * m21 * m32 +
+                    m01 * m10 * m23 * m32 - m00 * m11 * m23 * m32 -
+                    m02 * m11 * m20 * m33 + m01 * m12 * m20 * m33 +
+                    m02 * m10 * m21 * m33 - m00 * m12 * m21 * m33 -
+                    m01 * m10 * m22 * m33 + m00 * m11 * m22 * m33);
+            }
+
+            throw new NotImplementedException();
+        }
+
 
         public IMathObject CallFunction(DistFunction f, IMathObject[] args,
             SolusEnvironment env)
@@ -404,7 +480,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         {
             var ec = new ExpressionChecker();
             var expr = (Expression)args[0];
-            return new Literal(ec.IsWellDefined(expr, env, throws:false));
+            return new Literal(ec.IsWellDefined(expr, env, throws: false));
         }
 
         public Expression CallFunction(IsWellFormedFunction ff, IMathObject[] args,
@@ -412,7 +488,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         {
             var ec = new ExpressionChecker();
             var expr = (Expression)args[0];
-            return new Literal(ec.IsWellFormed(expr, throws:false));
+            return new Literal(ec.IsWellFormed(expr, throws: false));
         }
 
         public IMathObject CallFunction(LessThanComparisonOperation f,

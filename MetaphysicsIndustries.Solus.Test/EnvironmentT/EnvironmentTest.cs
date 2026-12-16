@@ -68,7 +68,7 @@ namespace MetaphysicsIndustries.Solus.Test.EnvironmentT
             // when
             var result = new SolusEnvironment(useDefaults: true);
             // then
-            Assert.That(result.CountVariables(), Is.EqualTo(53));
+            Assert.That(result.CountVariables(), Is.EqualTo(55));
             // and
             var vars = result.GetVariableNames().ToList();
             Assert.Contains("sin", vars);
@@ -126,6 +126,9 @@ namespace MetaphysicsIndustries.Solus.Test.EnvironmentT
             // and
             Assert.Contains("true", vars);
             Assert.Contains("false", vars);
+            // and
+            Assert.Contains("inverse", vars);
+            Assert.Contains("det", vars);
         }
     }
 }

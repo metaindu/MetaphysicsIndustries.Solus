@@ -113,6 +113,8 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                     return CallFunction(ff, args, env);
                 case DeriveOperator ff:
                     return CallFunction(ff, args, env);
+                case DeterminantFunction ff:
+                    return CallFunction(ff, args, env);
                 case DistFunction ff:
                     return CallFunction(ff, args, env);
                 case DistSqFunction ff:
