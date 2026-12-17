@@ -10,8 +10,6 @@ vector and matrix arithmetic
     - A/B should also be valid for square matrices with non-zero determinant
     - A^(-1) should also be valid for square matrices with non-zero determinant
       This can be done for arbitrary sized square matrices by converting [A | I] to reduced row-echelon form [I|A^-1]
-    - determinant function
-    - invert function
 should Expression.Clone be shallow or deep?
     or should it be removed altogether?
 distinguish between tensors (vectors, matrices) and simple arrays
