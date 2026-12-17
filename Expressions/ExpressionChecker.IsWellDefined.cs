@@ -946,13 +946,111 @@ namespace MetaphysicsIndustries.Solus.Expressions
             }
 
             var arg1Type = args[1].GetResultType(null);
-            if (!arg1Type.IsSubsetOf(Reals.Value))
+            if (arg0Type.IsSubsetOf(Reals.Value))
             {
+                if (arg1Type.IsSubsetOf(Reals.Value))
+                    return true;
+                if (arg1Type.IsSubsetOf(AllVectors.Value))
+                {
+                    if (throws)
+                        throw new IllDefinedException(_expr,
+                            "Cannot divide scalar by vector");
+                    return false;
+                }
+
+                if (arg1Type.IsSubsetOf(AllMatrices.Value))
+                {
+                    if (!arg1Type.IsSubsetOf(SquareMatrices.Value))
+                    {
+                        if (throws)
+                            throw new IllDefinedException(
+                                _expr,
+                                "Matrix in divisor must be square");
+                        return false;
+                    }
+
+                    return true;
+                }
+
                 if (throws)
                     throw new IllDefinedException(
                         _expr,
-                        $"Argument 0 wrong type: expected Scalar " +
-                        $"but got {arg0Type}");
+                        $"Argument 1 wrong type: expected Scalar " +
+                        $"or Matrix, but got {arg0Type}");
+                return false;
+            }
+
+            if (arg0Type.IsSubsetOf(AllVectors.Value))
+            {
+                if (arg1Type.IsSubsetOf(Reals.Value))
+                    return true;
+                if (arg1Type.IsSubsetOf(AllVectors.Value))
+                {
+                    if (throws)
+                        throw new IllDefinedException(_expr,
+                            "Cannot divide vector by vector");
+                    return false;
+                }
+
+                if (arg1Type.IsSubsetOf(AllMatrices.Value))
+                {
+                    if (throws)
+                        throw new IllDefinedException(_expr,
+                            "Cannot divide vector by matrix");
+                    return false;
+                }
+
+                if (throws)
+                    throw new IllDefinedException(
+                        _expr,
+                        $"Argument 1 wrong type: expected Scalar" +
+                        $", but got {arg0Type}");
+                return false;
+            }
+
+            if (arg0Type.IsSubsetOf(AllMatrices.Value))
+            {
+                if (arg1Type.IsSubsetOf(Reals.Value))
+                    return true;
+                if (arg1Type.IsSubsetOf(AllVectors.Value))
+                {
+                    if (throws)
+                        throw new IllDefinedException(_expr,
+                            "Cannot divide matrix by vector");
+                    return false;
+                }
+
+                if (arg1Type.IsSubsetOf(AllMatrices.Value))
+                {
+                    if (!arg1Type.IsSubsetOf(SquareMatrices.Value))
+                    {
+                        if (throws)
+                            throw new IllDefinedException(
+                                _expr,
+                                "Matrix in divisor must be square");
+                        return false;
+                    }
+
+                    var m0 = (Matrices)arg0Type;
+                    var m1 = (Matrices)arg1Type;
+                    if (m0.ColumnCount != m1.RowCount)
+                    {
+                        if (throws)
+                            throw new IllDefinedException(
+                                _expr,
+                                "Matrix dimensions do not match for " +
+                                "multiplication");
+                        return false;
+                    }
+
+                    return true;
+                }
+
+                if (throws)
+                    throw new IllDefinedException(
+                        _expr,
+                        $"Argument 1 wrong type: expected Scalar " +
+                        $"or Matrix, but got {arg0Type}");
                 return false;
             }
 
