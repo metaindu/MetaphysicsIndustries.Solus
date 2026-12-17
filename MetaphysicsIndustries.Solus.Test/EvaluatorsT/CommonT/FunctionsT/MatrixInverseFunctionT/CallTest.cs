@@ -175,4 +175,103 @@ public class CallTest<T> where T : IEvaluator, new()
         Assert.That(m2[3, 2].ToNumber().Value, Is.EqualTo(0));
         Assert.That(m2[3, 3].ToNumber().Value, Is.EqualTo(1));
     }
+
+    [Test]
+    public void Identity2()
+    {
+        // given
+        var eval = new T();
+        var m = Matrix.Identity2;
+        var expr = new FunctionCall(MatrixInverseFunction.Value, new Literal(m));
+        var env = new SolusEnvironment();
+        // when
+        var rv = eval.Eval(expr, env);
+        // then
+        Assert.That(rv, Is.TypeOf<Literal>());
+        var literal = (Literal)rv;
+        var v = literal.Value;
+        Assert.That(v, Is.TypeOf<Matrix>());
+        var m2 = v.ToMatrix();
+        Assert.That(m2, Is.EqualTo(Matrix.Identity2));
+    }
+
+    [Test]
+    public void Identity3()
+    {
+        // given
+        var eval = new T();
+        var m = Matrix.Identity3;
+        var expr = new FunctionCall(MatrixInverseFunction.Value, new Literal(m));
+        var env = new SolusEnvironment();
+        // when
+        var rv = eval.Eval(expr, env);
+        // then
+        Assert.That(rv, Is.TypeOf<Literal>());
+        var literal = (Literal)rv;
+        var v = literal.Value;
+        Assert.That(v, Is.TypeOf<Matrix>());
+        var m2 = v.ToMatrix();
+        Assert.That(m2, Is.EqualTo(Matrix.Identity3));
+    }
+
+    [Test]
+    public void Identity4()
+    {
+        // given
+        var eval = new T();
+        var m = Matrix.Identity4;
+        var expr = new FunctionCall(MatrixInverseFunction.Value, new Literal(m));
+        var env = new SolusEnvironment();
+        // when
+        var rv = eval.Eval(expr, env);
+        // then
+        Assert.That(rv, Is.TypeOf<Literal>());
+        var literal = (Literal)rv;
+        var v = literal.Value;
+        Assert.That(v, Is.TypeOf<Matrix>());
+        var m2 = v.ToMatrix();
+        Assert.That(m2, Is.EqualTo(Matrix.Identity4));
+    }
+
+    [Test]
+    public void Identity5()
+    {
+        // given
+        var eval = new T();
+        var m = Matrix.Identity(5);
+        var expr = new FunctionCall(MatrixInverseFunction.Value, new Literal(m));
+        var env = new SolusEnvironment();
+        // when
+        var rv = eval.Eval(expr, env);
+        // then
+        Assert.That(rv, Is.TypeOf<Literal>());
+        var literal = (Literal)rv;
+        var v = literal.Value;
+        Assert.That(v, Is.TypeOf<Matrix>());
+        var m2 = v.ToMatrix();
+        Assert.That(m2, Is.EqualTo(m));
+    }
+
+    [Test]
+    public void SwapRows()
+    {
+        // given
+        var eval = new T();
+        var m = new Matrix(new float[,]
+        {
+            { 0, 1 },
+            { 1, 0 },
+        });
+        var expr = new FunctionCall(MatrixInverseFunction.Value, new Literal(m));
+        var env = new SolusEnvironment();
+        // when
+        var rv = eval.Eval(expr, env);
+        // then
+        Assert.That(rv, Is.TypeOf<Literal>());
+        var literal = (Literal)rv;
+        var v = literal.Value;
+        Assert.That(v, Is.TypeOf<Matrix>());
+        var m2 = v.ToMatrix();
+        Assert.That(m2, Is.EqualTo(m));
+    }
 }
