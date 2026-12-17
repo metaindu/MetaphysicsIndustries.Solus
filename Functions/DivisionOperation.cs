@@ -20,6 +20,7 @@
  *
  */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using MetaphysicsIndustries.Solus.Exceptions;
@@ -29,7 +30,7 @@ namespace MetaphysicsIndustries.Solus.Functions
 {
     public class DivisionOperation : BinaryOperation, IBinaryOperation
     {
-        public static readonly DivisionOperation Value = new DivisionOperation();
+        public static readonly DivisionOperation Value = new();
 
         protected DivisionOperation()
         {
@@ -44,19 +45,66 @@ namespace MetaphysicsIndustries.Solus.Functions
 
         public override bool IsCommutative
         {
-            get
-            {
-                return false;
-            }
+            get { return false; }
         }
 
         public override ISet GetResultType(SolusEnvironment env,
             IEnumerable<ISet> argTypes)
         {
-            var firstArgType = argTypes.First();
-            if (firstArgType.IsSubsetOf(AllVectors.Value) ||
-                firstArgType.IsSubsetOf(AllMatrices.Value))
-                return firstArgType;
+            var argTypesList = new List<ISet>(argTypes);
+            var arg0Type = argTypesList[0];
+            var arg1Type = argTypesList[1];
+            if (arg0Type.IsSubsetOf(Reals.Value))
+            {
+                if (arg1Type.IsSubsetOf(Reals.Value))
+                    return Reals.Value;
+                if (arg1Type.IsSubsetOf(AllVectors.Value))
+                    throw new TypeException(
+                        "b", "Cannot divide scalar by vector");
+                if (arg1Type.IsSubsetOf(AllMatrices.Value))
+                {
+                    // 1/A == A^-1
+                    if (!arg1Type.IsSubsetOf(SquareMatrices.Value))
+                        throw new TypeException(
+                            "b", "Matrix in the divisor must be square");
+                    return arg1Type;
+                }
+            }
+            else if (arg0Type.IsSubsetOf(AllVectors.Value))
+            {
+                if (arg1Type.IsSubsetOf(Reals.Value))
+                    return arg0Type;
+                if (arg1Type.IsSubsetOf(AllVectors.Value))
+                    throw new TypeException(
+                        "b", "Cannot divide vector by vector");
+                if (arg1Type.IsSubsetOf(AllMatrices.Value))
+                    throw new TypeException(
+                        "b", "Cannot divide vector by matrix");
+            }
+            else if (arg0Type.IsSubsetOf(AllMatrices.Value))
+            {
+                if (arg1Type.IsSubsetOf(Reals.Value))
+                    return arg0Type;
+                if (arg1Type.IsSubsetOf(AllVectors.Value))
+                    throw new TypeException(
+                        "b", "Cannot divide matrix by vector");
+                if (arg1Type.IsSubsetOf(AllMatrices.Value))
+                {
+                    // A/B, B must be square, and A and B must be of compatible size
+                    if (!arg1Type.IsSubsetOf(SquareMatrices.Value))
+                        throw new TypeException(
+                            "b", "Matrix in the divisor must be square");
+                    var m0 = (Matrices)arg0Type;
+                    var m1 = (Matrices)arg1Type;
+                    if (m0.ColumnCount != m1.RowCount)
+                        throw new TypeException(
+                            "b",
+                            "Matrix dimensions do not match for " +
+                            "multiplication");
+                    return Matrices.Get(m0.RowCount, m1.ColumnCount);
+                }
+            }
+
             return Reals.Value;
         }
 
