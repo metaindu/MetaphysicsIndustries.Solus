@@ -571,39 +571,82 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         {
             var src = args[0].ToMatrix();
             int rr = src.RowCount;
+            if (rr < 1)
+                throw new OperandException();
             int cc = src.ColumnCount;
+            if (cc < 1)
+                throw new OperandException();
+            if (rr!=cc)
+                throw new OperandException();
             int ccc = cc * 2;
             var m = new float[rr, ccc];
+
             int r, c;
             for (r = 0; r < rr; r++)
             for (c = 0; c < cc; c++)
                 m[r, c] = src[r, c].ToNumber().Value;
             for (r = 0; r < rr; r++)
                 m[r, r + cc] = 1;
-            int r0 = 0;
-            for (c = 0; c < cc; c++)
-            {
-                var s = m[r0, c];
-                // TODO: DivideByZero check
-                int c2;
-                for (c2 = 0; c2 < ccc; c2++)
-                    m[r0, c2] /= s;
-                for (r = 0; r < rr; r++)
-                {
-                    if (r == r0) continue;
-                    var t = m[r, c];
-                    for (c2 = c; c2 < ccc; c2++)
-                        m[r, c2] -= t * m[r0, c2];
-                }
 
-                r0++;
-            }
+            GaussianElimination_InSitu(m);
 
             var rv = new float[rr, cc];
             for (r = 0; r < rr; r++)
             for (c = 0; c < cc; c++)
                 rv[r, c] = m[r, c + cc];
             return new Literal(new Matrix(rv));
+        }
+
+        public static void GaussianElimination_InSitu(float[,] m)
+        {
+            var nr = m.GetLength(0);
+            var nc = m.GetLength(1);
+
+            int r;
+            int c;
+            int pr = 0; // pivot row
+            int pc = 0; // pivot column
+
+            for (pr = 0; pr < nr; pr++)
+            {
+                while (pc < nc && m[pr, pc] == 0)
+                {
+                    for (r = pr; r < nr && m[r, pc] == 0; r++) ;
+                    if (r < nr)
+                    {
+                        // swap rows r and pr
+                        for (c = 0; c < nc; c++)
+                            (m[r, c], m[pr, c]) = (m[pr, c], m[r, c]);
+                    }
+                    else
+                    {
+                        // no other non-zero values in this column, move to
+                        // different column
+                        pc++;
+                        if (pc >= nc) break;
+                    }
+                }
+                if (pc >= nc) break;
+
+                var s = m[pr, pc];
+                if (s == 0)
+                    throw new DivideByZeroException();
+                int c2;
+                // scale the elements of the pivot row
+                for (c2 = 0; c2 < nc; c2++)
+                    m[pr, c2] /= s;
+
+                // add/subtract pivot row from other rows
+                for (r = 0; r < nr; r++)
+                {
+                    if (r == pr) continue;
+                    var t = m[r, pc];
+                    for (c2 = pc; c2 < nc; c2++)
+                        m[r, c2] -= t * m[pr, c2];
+                }
+
+                pc++;
+            }
         }
 
         public IMathObject CallFunction(MaximumFiniteFunction f,

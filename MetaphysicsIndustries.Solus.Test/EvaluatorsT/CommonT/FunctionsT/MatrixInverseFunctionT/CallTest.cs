@@ -274,4 +274,57 @@ public class CallTest<T> where T : IEvaluator, new()
         var m2 = v.ToMatrix();
         Assert.That(m2, Is.EqualTo(m));
     }
+
+    [Test]
+    public void GaussianElimination1()
+    {
+        // given
+        var m = new float[,]
+        {
+            { 1, 0 },
+            { 0, 1 },
+        };
+        // when
+        BasicEvaluator.GaussianElimination_InSitu(m);
+        // then
+        Assert.That(m, Is.EqualTo(new float[,] { { 1, 0 }, { 0, 1 } }));
+    }
+
+    [Test]
+    public void GaussianElimination2()
+    {
+        // given
+        var m = new float[,]
+        {
+            { 1, 0, 1 },
+            { 0, 0, 1 },
+        };
+        // when
+        BasicEvaluator.GaussianElimination_InSitu(m);
+        // then
+        Assert.That(m,
+            Is.EqualTo(new float[,] { { 1, 0, 0 }, { 0, 0, 1 } }));
+    }
+
+    [Test]
+    public void GaussianElimination3()
+    {
+        // given
+        var m = new float[,]
+        {
+            { 1, 2, 3 },
+            { 2, 4, 6 },
+            { 1, 1, 1 },
+        };
+        // when
+        BasicEvaluator.GaussianElimination_InSitu(m);
+        // then
+        Assert.That(m,
+            Is.EqualTo(new float[,]
+            {
+                { 1, 0, -1 },
+                { 0, 1, 2 },
+                { 0, 0, 0 },
+            }));
+    }
 }
