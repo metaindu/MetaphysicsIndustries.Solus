@@ -6,7 +6,7 @@ namespace MetaphysicsIndustries.Solus.Exceptions;
 /// <summary>
 /// Indicates that an expression or sub-expression is not well-defined.
 /// </summary>
-public class IllDefinedException : Exception
+public class IllDefinedException : SolusException
 {
     public readonly Expression Expression;
     public IllDefinedException(Expression expr, string message)
