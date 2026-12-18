@@ -24,6 +24,7 @@ using MetaphysicsIndustries.Solus.Evaluators;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
+using MetaphysicsIndustries.Solus.Values;
 using NUnit.Framework;
 
 namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
@@ -82,6 +83,250 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
                 () => ec.IsWellDefined(expr, null));
             // and
             Assert.That(ex.Message, Is.EqualTo("Division by zero"));
+        }
+
+        [Test]
+        public void ScalarByVectorIsNotWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(1),
+                new Literal(Vector2.One),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Cannot divide scalar by vector"));
+        }
+
+        [Test]
+        public void ScalarBySquareMatrixIsWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(1),
+                new Literal(Matrix.Identity2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.That(ec.IsWellDefined(expr, null), Is.True);
+        }
+
+        [Test]
+        public void ScalarByNonSquareMatrixIsNotWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(1),
+                new Literal(new Matrix(new float[,]
+                {
+                    {1,2,3},
+                    {4,5,6},
+                })),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(ex.Message, Is.EqualTo("Matrix in divisor must be square"));
+        }
+
+        [Test]
+        public void VectorByScalarIsWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Vector2.One),
+                new Literal(1),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.That(ec.IsWellDefined(expr, null), Is.True);
+        }
+
+        [Test]
+        public void VectorByVectorIsNotWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Vector2.One),
+                new Literal(Vector2.One),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Cannot divide vector by vector"));
+        }
+
+        [Test]
+        public void VectorByMatrixIsNotWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Vector2.One),
+                new Literal(Matrix.Identity2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Cannot divide vector by matrix"));
+        }
+
+        [Test]
+        public void MatrixByScalarIsWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(1),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.That(ec.IsWellDefined(expr, null), Is.True);
+        }
+
+        [Test]
+        public void MatrixByVectorIsNotWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(Vector2.One),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Cannot divide matrix by vector"));
+        }
+
+        [Test]
+        public void MatrixByMatchingSquareMatrixIsWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(Matrix.Identity2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.That(ec.IsWellDefined(expr, null), Is.True);
+        }
+
+        [Test]
+        public void MatrixByNonMatchingSquareMatrixIsNotWellDefined1()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(Matrix.Identity3),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo(
+                    "Matrix dimensions do not match for multiplication"));
+        }
+
+        [Test]
+        public void MatrixByNonMatchingSquareMatrixIsNotWellDefined2()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(new Matrix(new float[,]
+                {
+                    {1,2,3},
+                    {4,5,6},
+                })),
+                new Literal(Matrix.Identity2),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo(
+                    "Matrix dimensions do not match for multiplication"));
+        }
+
+        [Test]
+        public void MatrixByNonSquareMatrixIsNotWellDefined()
+        {
+            // given
+            var f = DivisionOperation.Value;
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(new Matrix(new float[,]
+                {
+                    {1,2,3},
+                    {4,5,6},
+                })),
+            };
+            var expr = new FunctionCall(f, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Matrix in divisor must be square"));
         }
     }
 }

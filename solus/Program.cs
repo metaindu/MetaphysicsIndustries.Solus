@@ -93,13 +93,13 @@ namespace solus
             }
             catch (SolusException se)
             {
-                Console.Write("There was an error with the calculation");
-                if (verbose)
-                {
-                    Console.WriteLine(":");
-                    Console.Write(se.Message);
-                }
-                Console.WriteLine();
+                Console.WriteLine($"ERROR: {se.Message}");
+                // if (verbose)
+                // {
+                //     Console.WriteLine(":");
+                //     Console.Write(se.Message);
+                // }
+                // Console.WriteLine();
             }
             catch (Exception ex)
             {
@@ -122,6 +122,7 @@ namespace solus
             var env = new SolusEnvironment();
             var varApplier = new ApplyVariablesTransform();
             IEvaluator eval = new BasicEvaluator();
+            var ec = new ExpressionChecker();
 
             var le = new LineEditor("solus");
             string line;
@@ -167,18 +168,16 @@ namespace solus
                 {
                     if (ex is SolusException se)
                     {
-                        Console.Write(
-                            $"There was an error with the input: " +
-                            $"{se.Message}");
-                        if (verbose)
-                        {
-                            Console.WriteLine();
-                            Console.Write(se.ToString());
-                        }
+                        Console.Write($"ERROR: {se.Message}");
+                        // if (verbose)
+                        // {
+                        //     Console.WriteLine();
+                        //     Console.Write(se.ToString());
+                        // }
                     }
                     else
                     {
-                        Console.Write("There was an error");
+                        Console.Write("Internal error");
                         if (verbose)
                         {
                             Console.WriteLine(":");
@@ -200,27 +199,27 @@ namespace solus
                     }
                     else if (expr != null)
                     {
+                        ec.IsWellFormed(expr);
                         var varApplied = varApplier.Transform(expr, env);
+                        ec.IsWellDefined(varApplied, env);
                         var result = eval.Simplify(varApplied, env);
                         Console.WriteLine(result);
                     }
                 }
                 catch (SolusException se)
                 {
-                    Console.Write(
-                        $"There was an error with the calculation: " +
-                        $"{se.Message}");
-                    if (verbose)
-                    {
-                        Console.WriteLine();
-                        Console.Write(se.ToString());
-                    }
+                    Console.Write($"ERROR: {se.Message}");
+                    // if (verbose)
+                    // {
+                    //     Console.WriteLine();
+                    //     Console.Write(se.ToString());
+                    // }
 
                     Console.WriteLine();
                 }
                 catch (Exception _ex)
                 {
-                    Console.Write("There was an error");
+                    Console.Write("Internal error");
                     if (verbose)
                     {
                         Console.WriteLine(":");

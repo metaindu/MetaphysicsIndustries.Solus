@@ -38,9 +38,16 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
+using MetaphysicsIndustries.Solus.Sets;
 
 namespace MetaphysicsIndustries.Solus.Functions
 {
+    /// <summary>
+    /// We consider functions as sets of ordered pairs, such that the first
+    /// item of each pair is unique among all first elements. We define the
+    /// domain of the function as the set of first items of all pairs. We
+    /// define the codomain as the set of second items from all pairs.
+    /// </summary>
     public abstract class Function : IMathObject
     {
         public virtual IMathObject CustomCall(IMathObject[] args,
@@ -73,13 +80,22 @@ namespace MetaphysicsIndustries.Solus.Functions
         public abstract string Name { get; }
 
         public abstract IReadOnlyList<Parameter> Parameters { get; }
+        // TODO: variadic functions can be modeled as functions taking a
+        //  single argument from the union of several cartesian products.
+        //  e.g. A function that takes two or more reals has a domain of
+        //  Union(ℝ^2, ℝ^3, ℝ^4, ...). Function restriction can then be used
+        //  to select the exact number of arguments.
         public virtual bool IsVariadic => false;
         public virtual ISet VariadicParameterType => null;
 
         public ISet GetParameterType(int i)
         {
+            if (i < 0)
+                throw new ArgumentOutOfRangeException(nameof(i));
             if (IsVariadic)
                 return VariadicParameterType;
+            if (i >= Parameters.Count)
+                throw new ArgumentOutOfRangeException(nameof(i));
             return Parameters[i].Type;
         }
 
@@ -105,6 +121,12 @@ namespace MetaphysicsIndustries.Solus.Functions
 
         public abstract ISet GetResultType(SolusEnvironment env,
             IEnumerable<ISet> argTypes);
+
+        // TODO: this should return an exact type. The function type should
+        //       indicate the exact sets that comprise the domain and codomain
+        //       of this function, as the domain and codomain are defined in
+        //       the class docstring above.
+        public abstract IFunctionType FunctionType { get; }
 
         public bool? IsScalar(SolusEnvironment env) => false;
         public bool? IsBoolean(SolusEnvironment env) => false;

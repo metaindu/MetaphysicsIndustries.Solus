@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
@@ -43,13 +44,57 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             // TODO: vector
             // TODO: matrix
             // TODO: string?
-            float sum = 0;
-            foreach (var arg in args)
+            var type = args[0].GetMathType();
+            if (type == Reals.Value)
             {
-                sum += arg.ToNumber().Value;
+                float sum = 0;
+                foreach (var arg in args)
+                {
+                    sum += arg.ToNumber().Value;
+                }
+
+                return sum.ToNumber();
             }
 
-            return sum.ToNumber();
+            if (type is Vectors vs)
+            {
+                var N = vs.Dimension;
+                int i, j;
+                var result = new float[N];
+                for (j = 0; j < N; j++)
+                    result[j] = 0;
+                for (i = 0; i < args.Length; i++)
+                {
+                    var arg = args[i].ToVector();
+                    for (j = 0; j < N; j++)
+                        result[j] += arg[j].ToNumber().Value;
+                }
+
+                return result.ToVector();
+            }
+
+            if (type is Matrices ms)
+            {
+                var R = ms.RowCount;
+                var C = ms.ColumnCount;
+                int i, r, c;
+                var result = new float[R, C];
+                for (r = 0; r < R; r++)
+                for (c = 0; c < C; c++)
+                    result[r, c] = 0;
+                for (i = 0; i < args.Length; i++)
+                {
+                    var arg = args[i].ToMatrix();
+                    for (r = 0; r < R; r++)
+                    for (c = 0; c < C; c++)
+                        result[r, c] += arg[r, c].ToNumber().Value;
+                }
+
+                return result.ToMatrix();
+            }
+
+            throw new TypeException(
+                $"Type not supported: {type.DisplayName}");
         }
 
         public IMathObject CallFunction(ArccosecantFunction f,
@@ -160,7 +205,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 ((float)(1 / Math.Tan(args[0].ToNumber().Value))).ToNumber();
         }
 
-        public Expression CallFunction(DeriveOperator f, IMathObject[] args,
+        public IMathObject CallFunction(DeriveOperator f, IMathObject[] args,
             SolusEnvironment env)
         {
             var derive = new DerivativeTransformer();
@@ -168,6 +213,81 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             var v = ((VariableAccess)args[1]).VariableName;
             return derive.Transform(expr, new VariableTransformArgs(v));
         }
+
+        public IMathObject CallFunction(DeterminantFunction ff, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            var m = args[0].ToMatrix();
+            int rr = m.RowCount;
+            int cc = m.ColumnCount;
+            if (rr < 1)
+                throw new ArgumentException(
+                    "Matrix must have positive dimensions");
+            if (rr != cc)
+                throw new ArgumentException(
+                    "Argument must be a square matrix");
+            if (rr == 1)
+                return m[0, 0];
+            if (rr == 2)
+            {
+                var a = m[0, 0].ToNumber().Value;
+                var b = m[0, 1].ToNumber().Value;
+                var c = m[1, 0].ToNumber().Value;
+                var d = m[1, 1].ToNumber().Value;
+                return new Number(a * d - b * c);
+            }
+
+            if (rr == 3)
+            {
+                var a = m[0, 0].ToNumber().Value;
+                var b = m[0, 1].ToNumber().Value;
+                var c = m[0, 2].ToNumber().Value;
+                var d = m[1, 0].ToNumber().Value;
+                var e = m[1, 1].ToNumber().Value;
+                var f = m[1, 2].ToNumber().Value;
+                var g = m[2, 0].ToNumber().Value;
+                var h = m[2, 1].ToNumber().Value;
+                var i = m[2, 2].ToNumber().Value;
+                return new Number(a * e * i + b * f * g + c * d * h
+                                   - c * e * g - b * d * i - a * f * h);
+            }
+
+            if (rr == 4)
+            {
+                var m00 = m[0, 0].ToNumber().Value;
+                var m01 = m[0, 1].ToNumber().Value;
+                var m02 = m[0, 2].ToNumber().Value;
+                var m03 = m[0, 3].ToNumber().Value;
+                var m10 = m[0, 0].ToNumber().Value;
+                var m11 = m[1, 1].ToNumber().Value;
+                var m12 = m[1, 2].ToNumber().Value;
+                var m13 = m[1, 3].ToNumber().Value;
+                var m20 = m[2, 0].ToNumber().Value;
+                var m21 = m[2, 1].ToNumber().Value;
+                var m22 = m[2, 2].ToNumber().Value;
+                var m23 = m[2, 3].ToNumber().Value;
+                var m30 = m[3, 0].ToNumber().Value;
+                var m31 = m[3, 1].ToNumber().Value;
+                var m32 = m[3, 2].ToNumber().Value;
+                var m33 = m[3, 3].ToNumber().Value;
+                return new Number(
+                    m03 * m12 * m21 * m30 - m02 * m13 * m21 * m30 -
+                    m03 * m11 * m22 * m30 + m01 * m13 * m22 * m30 +
+                    m02 * m11 * m23 * m30 - m01 * m12 * m23 * m30 -
+                    m03 * m12 * m20 * m31 + m02 * m13 * m20 * m31 +
+                    m03 * m10 * m22 * m31 - m00 * m13 * m22 * m31 -
+                    m02 * m10 * m23 * m31 + m00 * m12 * m23 * m31 +
+                    m03 * m11 * m20 * m32 - m01 * m13 * m20 * m32 -
+                    m03 * m10 * m21 * m32 + m00 * m13 * m21 * m32 +
+                    m01 * m10 * m23 * m32 - m00 * m11 * m23 * m32 -
+                    m02 * m11 * m20 * m33 + m01 * m12 * m20 * m33 +
+                    m02 * m10 * m21 * m33 - m00 * m12 * m21 * m33 -
+                    m01 * m10 * m22 * m33 + m00 * m11 * m22 * m33);
+            }
+
+            throw new NotImplementedException();
+        }
+
 
         public IMathObject CallFunction(DistFunction f, IMathObject[] args,
             SolusEnvironment env)
@@ -188,11 +308,112 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(DivisionOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            var x = args[0].ToNumber().Value;
-            var y = args[1].ToNumber().Value;
-            if (y == 0)
-                throw new OperandException("Division by zero");
-            return (x / y).ToNumber();
+            var arg0 = args[0];
+            var arg1 = args[1];
+
+            ISet getType(IMathObject arg, string paramName)
+            {
+                if (Reals.Value.Contains(arg)) return Reals.Value;
+                if (AllVectors.Value.Contains(arg)) return AllVectors.Value;
+                if (AllMatrices.Value.Contains(arg)) return AllMatrices.Value;
+                throw new ArgumentException(
+                    $"Argument \"{paramName}\": " +
+                    $"unsupported type: {arg.GetMathType()}");
+            }
+
+            var arg0Type = getType(arg0, f.Parameters[0].Name);
+            var arg1Type = getType(arg1, f.Parameters[1].Name);
+
+            Expression expr;
+            IMatrix m2;
+            IMathObject mo;
+
+            if (arg0Type == Reals.Value)
+            {
+                if (arg1Type == Reals.Value)
+                {
+                    var y = args[1].ToNumber().Value;
+                    if (y == 0)
+                        throw new OperandException("Division by zero");
+                    var x = args[0].ToNumber().Value;
+                    return (x / y).ToNumber();
+                }
+
+                if (arg1Type == AllVectors.Value)
+                    throw new ArgumentException(
+                        "Cannot divide scalar by vector");
+
+                // arg1Type == AllMatrices.Value
+                // check square matrix
+                if (!SquareMatrices.Value.Contains(arg1))
+                    throw new ArgumentException(
+                        "Matrix in divisor must be square");
+                // invert
+                mo = CallFunction(
+                    MatrixInverseFunction.Value, new[] { arg1 }, env);
+                m2 = mo.ToMatrix();
+                // multiply by scalar (maybe pass to MultiplicationOperation
+                mo = CallFunction(
+                    MultiplicationOperation.Value, new[] { arg0, m2 }, env);
+                return mo;
+            }
+
+            if (arg0Type == AllVectors.Value)
+            {
+                var v = arg0.ToVector();
+                if (arg1Type == Reals.Value)
+                {
+                    var y = args[1].ToNumber().Value;
+                    if (y == 0)
+                        throw new OperandException("Division by zero");
+                    var values=new float[v.Length];
+                    v.FillArray(values);
+                    for (int i = 0; i < v.Length; i++)
+                        values[i] /= y;
+
+                    return Vector.FromComponents(values);
+                }
+
+                if (arg1Type == AllVectors.Value)
+                    throw new ArgumentException(
+                        "Cannot divide vector by vector");
+                throw new ArgumentException("Cannot divide matrix by vector");
+            }
+
+            // arg0Type == AllMatrices.Value
+            var m = arg0.ToMatrix();
+            if (arg1Type == Reals.Value)
+            {
+                var y = args[1].ToNumber().Value;
+                if (y == 0)
+                    throw new OperandException("Division by zero");
+                var values=new float[m.RowCount,m.ColumnCount];
+                m.FillArray(values);
+                int r, c;
+                for (r=0;r<m.RowCount;r++)
+                for (c = 0; c < m.ColumnCount; c++)
+                    values[r, c] /= y;
+
+                return new Matrix(values);
+            }
+
+            if (arg1Type == AllVectors.Value)
+                throw new ArgumentException(
+                    "Cannot divide matrix by vector");
+
+            // arg1Type == AllMatrices.Value
+            // check square matrix
+            if (!SquareMatrices.Value.Contains(arg1))
+                throw new ArgumentException(
+                    "Matrix in divisor must be square");
+            // invert
+            mo = CallFunction(
+                MatrixInverseFunction.Value, new[] { arg1 }, env);
+            m2 = mo.ToMatrix();
+            // multiply by scalar (maybe pass to MultiplicationOperation
+            mo = CallFunction(
+                MultiplicationOperation.Value, new[] { arg0, m2 }, env);
+            return mo;
         }
 
         public IMathObject CallFunction(EqualComparisonOperation f,
@@ -272,9 +493,38 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(ExponentOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            var x = args[0].ToNumber().Value;
-            var y = args[1].ToNumber().Value;
-            return ((float)Math.Pow(x, y)).ToNumber();
+            var v0 = args[0];
+            if (SquareMatrices.Value.Contains(v0))
+            {
+                var x = args[0].ToMatrix();
+                var rv = Matrix.Identity(x.RowCount);
+                var y = (int)args[1].ToNumber().Value;
+                if (y == 0)
+                    return rv;
+                if (y < 0)
+                {
+                    x = (IMatrix)CallFunction(MatrixInverseFunction.Value,
+                        new[] { x }, env);
+                    y = -y;
+                }
+
+                int i;
+                for (i = 0; i < y; i++)
+                    rv = (Matrix)CallFunction(MultiplicationOperation.Value,
+                        new[] { rv, x }, env);
+                return rv;
+            }
+
+            if (Reals.Value.Contains(v0))
+            {
+                var x = args[0].ToNumber().Value;
+                var y = args[1].ToNumber().Value;
+                return ((float)Math.Pow(x, y)).ToNumber();
+            }
+
+            throw new ArgumentException(
+                "Argument 0 wrong type: expected SquareMatrix or Real " +
+                $"but got {v0.GetMathType()}");
         }
 
         public IMathObject CallFunction(FactorialFunction f,
@@ -316,7 +566,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return (x >= y).ToBoolean();
         }
 
-        public Expression CallFunction(IfOperator ff, IMathObject[] args,
+        public IMathObject CallFunction(IfOperator ff, IMathObject[] args,
             SolusEnvironment env)
         {
             var eval = new BasicEvaluator();
@@ -328,20 +578,20 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return new Literal(eval.Eval((Expression)args[1], env));
         }
 
-        public Expression CallFunction(IsWellDefinedFunction ff, IMathObject[] args,
-            SolusEnvironment env)
+        public IMathObject CallFunction(IsWellDefinedFunction ff,
+            IMathObject[] args,SolusEnvironment env)
         {
             var ec = new ExpressionChecker();
             var expr = (Expression)args[0];
-            return new Literal(ec.IsWellDefined(expr, env, throws:false));
+            return ec.IsWellDefined(expr, env, throws: false).ToBoolean();
         }
 
-        public Expression CallFunction(IsWellFormedFunction ff, IMathObject[] args,
-            SolusEnvironment env)
+        public IMathObject CallFunction(IsWellFormedFunction ff,
+            IMathObject[] args, SolusEnvironment env)
         {
             var ec = new ExpressionChecker();
             var expr = (Expression)args[0];
-            return new Literal(ec.IsWellFormed(expr, throws:false));
+            return ec.IsWellFormed(expr, throws: false).ToBoolean();
         }
 
         public IMathObject CallFunction(LessThanComparisonOperation f,
@@ -363,7 +613,8 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(LoadImageFunction f,
             IMathObject[] args, SolusEnvironment env)
         {
-            throw new NotImplementedException();
+            var filename = args[0].ToStringValue().Value;
+            return LoadImageFunction.LoadImage(filename);
         }
 
         public IMathObject CallFunction(Log10Function f, IMathObject[] args,
@@ -416,6 +667,89 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             var x = args[0].ToBoolean().Value;
             var y = args[1].ToBoolean().Value;
             return (x || y).ToBoolean();
+        }
+
+        public IMathObject CallFunction(MatrixInverseFunction ff, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            var src = args[0].ToMatrix();
+            int rr = src.RowCount;
+            if (rr < 1)
+                throw new OperandException();
+            int cc = src.ColumnCount;
+            if (cc < 1)
+                throw new OperandException();
+            if (rr!=cc)
+                throw new OperandException();
+            int ccc = cc * 2;
+            var m = new float[rr, ccc];
+
+            int r, c;
+            for (r = 0; r < rr; r++)
+            for (c = 0; c < cc; c++)
+                m[r, c] = src[r, c].ToNumber().Value;
+            for (r = 0; r < rr; r++)
+                m[r, r + cc] = 1;
+
+            GaussianElimination_InSitu(m);
+
+            var rv = new float[rr, cc];
+            for (r = 0; r < rr; r++)
+            for (c = 0; c < cc; c++)
+                rv[r, c] = m[r, c + cc];
+            return new Matrix(rv);
+        }
+
+        public static void GaussianElimination_InSitu(float[,] m)
+        {
+            var nr = m.GetLength(0);
+            var nc = m.GetLength(1);
+
+            int r;
+            int c;
+            int pr = 0; // pivot row
+            int pc = 0; // pivot column
+
+            for (pr = 0; pr < nr; pr++)
+            {
+                while (pc < nc && m[pr, pc] == 0)
+                {
+                    for (r = pr; r < nr && m[r, pc] == 0; r++) ;
+                    if (r < nr)
+                    {
+                        // swap rows r and pr
+                        for (c = 0; c < nc; c++)
+                            (m[r, c], m[pr, c]) = (m[pr, c], m[r, c]);
+                    }
+                    else
+                    {
+                        // no other non-zero values in this column, move to
+                        // different column
+                        pc++;
+                        if (pc >= nc) break;
+                    }
+                }
+                if (pc >= nc) break;
+
+                var s = m[pr, pc];
+                if (s == 0)
+                    throw new DivideByZeroException();
+                int c2;
+                // scale the elements of the pivot row
+                for (c2 = 0; c2 < nc; c2++)
+                    m[pr, c2] /= s;
+
+                // add/subtract pivot row from other rows
+                for (r = 0; r < nr; r++)
+                {
+                    if (r == pr) continue;
+                    var t = m[r, pc];
+                    for (c2 = pc; c2 < nc; c2++)
+                        m[r, c2] -= t * m[pr, c2];
+                }
+
+                pc++;
+            }
         }
 
         public IMathObject CallFunction(MaximumFiniteFunction f,
@@ -502,17 +836,169 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return ((long)x % (long)y).ToNumber();
         }
 
+        public static IMatrix MultMatrices(IMatrix a, IMatrix b)
+        {
+            var values = new float[a.RowCount, b.ColumnCount];
+            for (var r = 0; r < a.RowCount; r++)
+            for (var c = 0; c < b.ColumnCount; c++)
+            {
+                values[r, c] = 0;
+                int k;
+                for (k = 0; k < a.ColumnCount; k++)
+                    values[r, c] += a[r, k].ToFloat() * b[k, c].ToFloat();
+            }
+
+            return new Matrix(values);
+        }
+
+        public static IVector MultMatrixVector(IMatrix m, IVector v)
+        {
+            var values = new float[m.RowCount];
+            for (var r = 0; r < m.RowCount; r++)
+            {
+                values[r] = 0;
+                int k;
+                for (k = 0; k < m.ColumnCount; k++)
+                    values[r] += m[r, k].ToFloat() * v[k].ToFloat();
+            }
+
+            return new Vector(values);
+        }
+
+        public static IMatrix MultMatrixScalar(IMatrix m, float s)
+        {
+            var values = new float[m.RowCount, m.ColumnCount];
+            for (var r = 0; r < m.RowCount; r++)
+            for (var c = 0; c < m.ColumnCount; c++)
+                values[r, c] = m[r, c].ToFloat() * s;
+            return new Matrix(values);
+        }
+
+        public static IVector MultVectorScalar(IVector v, float s)
+        {
+            var values = new float[v.Length];
+            for (var i = 0; i < v.Length; i++)
+                values[i] = v[i].ToFloat() * s;
+            return new Vector(values);
+        }
+
         public IMathObject CallFunction(MultiplicationOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            float value = 1;
-            int i;
-            for (i = 0; i < args.Length; i++)
+            var hasMatrix = false;
+            var hasVector = false;
+            var hasScalar = false;
+            var nonScalars = new List<IMathObject>();
+            foreach (var arg in args)
             {
-                value *= args[i].ToNumber().Value;
+                if (arg.IsIsScalar(env))
+                {
+                    hasScalar = true;
+                }
+                else if (arg.IsIsVector(env))
+                {
+                    hasVector = true;
+                    nonScalars.Add(arg);
+                }
+                else if (arg.IsIsMatrix(env))
+                {
+                    hasMatrix = true;
+                    nonScalars.Add(arg);
+                }
             }
 
-            return value.ToNumber();
+            float scalarValue = 1;
+            foreach (var arg in args)
+                if (arg.IsIsScalar(env))
+                    scalarValue *= arg.ToNumber().Value;
+
+            // ss+ -> scalar
+            // s+m+s -> matrix with scalar
+            // s+vs+ -> vector with scalar
+            // s*vs*vs* -> error, unless row*column
+            // s*vs*v(s*v)+s* -> error
+            // (s*m)+s* -> matmult, possibly w/scalar
+            // (s*m)+s*vs* s*v(s*m)+s* -> matvec, possibly w/scalar
+            //
+            // generally, all scalars can be shifted to the left
+            // if there's more than one vector anywhere, probably an error
+            // if there are more than two vectors, error
+            // vectors and matrices must remain in order
+            if (hasScalar && !hasMatrix && !hasVector)
+                // simple scalar multiplication
+                return scalarValue.ToNumber();
+
+            if (hasMatrix)
+            {
+                // check for more than one vector
+                var foundVector = false;
+                var vectorIndex = -1;
+                for (var i = 0; i < nonScalars.Count; i++)
+                {
+                    var arg = nonScalars[i];
+                    if (arg.IsIsVector(env))
+                    {
+                        if (foundVector)
+                            throw new TypeException("More than one vector");
+                        foundVector = true;
+                        vectorIndex = i;
+                    }
+                }
+
+                if (foundVector)
+                {
+                    if (vectorIndex == 0)
+                    {
+                        // vm+
+                        // vector is 1xM row vector
+                        // first matrix is MxN
+                        // last matrix is LxK
+                        // result is 1xK vector
+                        throw new NotImplementedException();
+                    }
+
+                    if (vectorIndex == nonScalars.Count - 1)
+                    {
+                        // m+v
+                        // first matrix is LxK
+                        // last matrix is MxN
+                        // vector is Nx1 column vector
+                        // result is Lx1 vector
+                        var value = nonScalars[0].ToMatrix();
+                        int i;
+                        for (i = 1; i < nonScalars.Count - 1; i++)
+                            value = MultMatrices(value, nonScalars[i].ToMatrix());
+                        var rv = MultMatrixVector(value, nonScalars[i].ToVector());
+                        if (hasScalar)
+                            rv = MultVectorScalar(rv, scalarValue);
+                        return rv;
+                    }
+
+                    // m+vm+
+                    // last of the first
+                    throw new NotImplementedException();
+                }
+                else
+                {
+                    // m+
+                    // first matrix is LxK
+                    // last matrix is MxN
+                    // result is LxN matrix
+                    var value = nonScalars[0].ToMatrix();
+                    for (var i = 1; i < nonScalars.Count; i++)
+                        value = MultMatrices(value, nonScalars[i].ToMatrix());
+                    if (hasScalar)
+                        value = MultMatrixScalar(value, scalarValue);
+                    return value;
+                }
+            }
+            else if (hasVector)
+                // one vector with any number of scalars
+                // s+vs*
+                // vs+
+                return MultVectorScalar(nonScalars[0].ToVector(), scalarValue);
+
+            throw new TypeException("???");
         }
 
         public IMathObject CallFunction(NaturalLogarithmFunction f,
@@ -528,7 +1014,31 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(NegationOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            return (-args[0].ToNumber().Value).ToNumber();
+            var arg = args[0];
+            if (arg.IsIsScalar(env))
+                return (-arg.ToNumber().Value).ToNumber();
+
+            if (arg.IsIsVector(env))
+            {
+                var v = arg.ToVector();
+                var values = new float[v.Length];
+                for (int i = 0; i < v.Length; i++)
+                    values[i] = -v[i].ToNumber().Value;
+                return new Vector(values);
+            }
+
+            if (arg.IsIsMatrix(env))
+            {
+                var m = arg.ToMatrix();
+                var values = new float[m.RowCount, m.ColumnCount];
+                for (int r = 0; r < m.RowCount; r++)
+                for (int c = 0; c < m.ColumnCount; c++)
+                    values[r, c] = -m[r, c].ToNumber().Value;
+                return new Matrix(values);
+            }
+
+            throw new InvalidOperationException(
+                $"Unrecognized argument type: {arg.GetMathType()}");
         }
 
         public IMathObject CallFunction(NotEqualComparisonOperation f,

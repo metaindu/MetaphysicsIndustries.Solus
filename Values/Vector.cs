@@ -20,6 +20,7 @@
  *
  */
 
+using System;
 using System.Linq;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Sets;
@@ -30,17 +31,34 @@ namespace MetaphysicsIndustries.Solus.Values
     {
         public Vector(IMathObject[] components)
         {
-            for (var i=0;i<components.Length;i++)
+            for (var i = 0; i < components.Length; i++)
                 if (!components[i].GetMathType().IsSubsetOf(Reals.Value))
                     throw new TypeException("All components must be reals");
             // TODO: don't clone here
-            _components = (IMathObject[]) components.Clone();
+            _components = (IMathObject[])components.Clone();
             ComponentType = Reals.Value;
         }
+
         public Vector(float[] components)
             : this(components.ToMathObjects())
         {
         }
+
+        public static IVector FromComponents(float[] components)
+        {
+            if (components == null)
+                throw new ArgumentNullException(nameof(components));
+            // Try to use the special-purpose structs
+            if (components.Length == 2)
+                return new Vector2(components[0], components[1]);
+            if (components.Length == 3)
+                return new Vector3(components[0], components[1],
+                    components[2]);
+            return new Vector(components);
+        }
+
+        public static Vector Zero(int length) =>
+            new Vector(new float[length]);
 
         private readonly IMathObject[] _components;
         public IMathObject this[int index] => _components[index];
@@ -63,7 +81,7 @@ namespace MetaphysicsIndustries.Solus.Values
             return Length;
         }
 
-        public int[] GetDimensions(SolusEnvironment env) => new[] {Length};
+        public int[] GetDimensions(SolusEnvironment env) => new[] { Length };
         public int? GetVectorLength(SolusEnvironment env) => Length;
         public bool? IsInterval(SolusEnvironment env) => false;
         public bool? IsFunction(SolusEnvironment env) => false;
@@ -78,6 +96,45 @@ namespace MetaphysicsIndustries.Solus.Values
             var inner = string.Join(", ",
                 _components.Select(c => c.ToString()));
             return $"[{inner}]";
+        }
+
+        public override int GetHashCode()
+        {
+            int hash = 1009;
+            foreach (var v in _components)
+                hash = hash * 2003 + v.GetHashCode();
+            return hash;
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (!(obj is IVector v))
+                return false;
+            return Equals(this, v);
+        }
+
+        public static bool Equals(IVector a, IVector b)
+        {
+
+            if (a.Length != b.Length)
+                return false;
+            for (var i = 0; i < a.Length; i++)
+                if (a[i].ToFloat() != b[i].ToFloat())
+                    return false;
+            return true;
+        }
+    }
+
+    public static class VectorHelper
+    {
+        public static void FillArray(this IVector v, params float[] values)
+        {
+            if (values == null)
+                throw new ArgumentNullException(nameof(values));
+            if (v.Length > values.Length)
+                throw new ArgumentException("Array length must be equal to vector length");
+            for (var i = 0; i < values.Length; i++)
+                values[i] = v[i].ToNumber().Value;
         }
     }
 }
