@@ -113,3 +113,6 @@ auto-unpack vector to multiple function arguments
     f(x, y, z) := ...
     v := [1,2,3]
     f(v) equivalent to f(v[0], v[1], v[2]), which is f(1, 2, 3)
+
+better error messages
+    show the exact sub-expression that had the problem
