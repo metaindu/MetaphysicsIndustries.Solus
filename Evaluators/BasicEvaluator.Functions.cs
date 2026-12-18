@@ -205,7 +205,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 ((float)(1 / Math.Tan(args[0].ToNumber().Value))).ToNumber();
         }
 
-        public Expression CallFunction(DeriveOperator f, IMathObject[] args,
+        public IMathObject CallFunction(DeriveOperator f, IMathObject[] args,
             SolusEnvironment env)
         {
             var derive = new DerivativeTransformer();
@@ -214,7 +214,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return derive.Transform(expr, new VariableTransformArgs(v));
         }
 
-        public Expression CallFunction(DeterminantFunction ff, IMathObject[] args,
+        public IMathObject CallFunction(DeterminantFunction ff, IMathObject[] args,
             SolusEnvironment env)
         {
             var m = args[0].ToMatrix();
@@ -227,14 +227,14 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 throw new ArgumentException(
                     "Argument must be a square matrix");
             if (rr == 1)
-                return new Literal(m[0, 0]);
+                return m[0, 0];
             if (rr == 2)
             {
                 var a = m[0, 0].ToNumber().Value;
                 var b = m[0, 1].ToNumber().Value;
                 var c = m[1, 0].ToNumber().Value;
                 var d = m[1, 1].ToNumber().Value;
-                return new Literal(a * d - b * c);
+                return new Number(a * d - b * c);
             }
 
             if (rr == 3)
@@ -248,7 +248,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 var g = m[2, 0].ToNumber().Value;
                 var h = m[2, 1].ToNumber().Value;
                 var i = m[2, 2].ToNumber().Value;
-                return new Literal(a * e * i + b * f * g + c * d * h
+                return new Number(a * e * i + b * f * g + c * d * h
                                    - c * e * g - b * d * i - a * f * h);
             }
 
@@ -270,7 +270,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 var m31 = m[3, 1].ToNumber().Value;
                 var m32 = m[3, 2].ToNumber().Value;
                 var m33 = m[3, 3].ToNumber().Value;
-                return new Literal(
+                return new Number(
                     m03 * m12 * m21 * m30 - m02 * m13 * m21 * m30 -
                     m03 * m11 * m22 * m30 + m01 * m13 * m22 * m30 +
                     m02 * m11 * m23 * m30 - m01 * m12 * m23 * m30 -
@@ -349,9 +349,9 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                     throw new ArgumentException(
                         "Matrix in divisor must be square");
                 // invert
-                expr = CallFunction(
+                mo = CallFunction(
                     MatrixInverseFunction.Value, new[] { arg1 }, env);
-                m2 = ((Literal)expr).Value.ToMatrix();
+                m2 = mo.ToMatrix();
                 // multiply by scalar (maybe pass to MultiplicationOperation
                 mo = CallFunction(
                     MultiplicationOperation.Value, new[] { arg0, m2 }, env);
@@ -407,9 +407,9 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 throw new ArgumentException(
                     "Matrix in divisor must be square");
             // invert
-            expr = CallFunction(
+            mo = CallFunction(
                 MatrixInverseFunction.Value, new[] { arg1 }, env);
-            m2 = ((Literal)expr).Value.ToMatrix();
+            m2 = mo.ToMatrix();
             // multiply by scalar (maybe pass to MultiplicationOperation
             mo = CallFunction(
                 MultiplicationOperation.Value, new[] { arg0, m2 }, env);
@@ -537,7 +537,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return (x >= y).ToBoolean();
         }
 
-        public Expression CallFunction(IfOperator ff, IMathObject[] args,
+        public IMathObject CallFunction(IfOperator ff, IMathObject[] args,
             SolusEnvironment env)
         {
             var eval = new BasicEvaluator();
@@ -549,20 +549,20 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return new Literal(eval.Eval((Expression)args[1], env));
         }
 
-        public Expression CallFunction(IsWellDefinedFunction ff, IMathObject[] args,
-            SolusEnvironment env)
+        public IMathObject CallFunction(IsWellDefinedFunction ff,
+            IMathObject[] args,SolusEnvironment env)
         {
             var ec = new ExpressionChecker();
             var expr = (Expression)args[0];
-            return new Literal(ec.IsWellDefined(expr, env, throws: false));
+            return ec.IsWellDefined(expr, env, throws: false).ToBoolean();
         }
 
-        public Expression CallFunction(IsWellFormedFunction ff, IMathObject[] args,
-            SolusEnvironment env)
+        public IMathObject CallFunction(IsWellFormedFunction ff,
+            IMathObject[] args, SolusEnvironment env)
         {
             var ec = new ExpressionChecker();
             var expr = (Expression)args[0];
-            return new Literal(ec.IsWellFormed(expr, throws: false));
+            return ec.IsWellFormed(expr, throws: false).ToBoolean();
         }
 
         public IMathObject CallFunction(LessThanComparisonOperation f,
@@ -640,7 +640,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return (x || y).ToBoolean();
         }
 
-        public Expression CallFunction(MatrixInverseFunction ff, IMathObject[] args,
+        public IMathObject CallFunction(MatrixInverseFunction ff, IMathObject[] args,
             SolusEnvironment env)
         {
             var src = args[0].ToMatrix();
@@ -668,7 +668,7 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             for (r = 0; r < rr; r++)
             for (c = 0; c < cc; c++)
                 rv[r, c] = m[r, c + cc];
-            return new Literal(new Matrix(rv));
+            return new Matrix(rv);
         }
 
         public static void GaussianElimination_InSitu(float[,] m)

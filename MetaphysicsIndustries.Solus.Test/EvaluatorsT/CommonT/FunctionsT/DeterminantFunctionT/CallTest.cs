@@ -46,9 +46,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(3));
@@ -65,9 +64,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(-0.5f));
@@ -89,9 +87,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(-12));
@@ -114,9 +111,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(-376));
@@ -133,9 +129,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(1));
@@ -152,9 +147,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(1));
@@ -171,9 +165,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(1));
@@ -195,9 +188,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(30));
@@ -219,9 +211,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Number>());
+        var v = rv.ToNumber();
         Assert.That(Reals.Value.Contains(v));
         var n = v.ToNumber().Value;
         Assert.That(n, Is.EqualTo(0));

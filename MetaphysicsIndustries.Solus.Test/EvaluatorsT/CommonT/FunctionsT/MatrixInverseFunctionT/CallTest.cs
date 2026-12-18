@@ -43,9 +43,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2.RowCount, Is.EqualTo(2));
@@ -72,9 +71,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2.RowCount, Is.EqualTo(3));
@@ -107,9 +105,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2.RowCount, Is.EqualTo(3));
@@ -146,9 +143,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2.RowCount, Is.EqualTo(4));
@@ -187,9 +183,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2, Is.EqualTo(Matrix.Identity2));
@@ -206,9 +201,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2, Is.EqualTo(Matrix.Identity3));
@@ -225,9 +219,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2, Is.EqualTo(Matrix.Identity4));
@@ -244,9 +237,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2, Is.EqualTo(m));
@@ -267,9 +259,8 @@ public class CallTest<T> where T : IEvaluator, new()
         // when
         var rv = eval.Eval(expr, env);
         // then
-        Assert.That(rv, Is.TypeOf<Literal>());
-        var literal = (Literal)rv;
-        var v = literal.Value;
+        Assert.That(rv, Is.TypeOf<Matrix>());
+        var v = rv.ToMatrix();
         Assert.That(v, Is.TypeOf<Matrix>());
         var m2 = v.ToMatrix();
         Assert.That(m2, Is.EqualTo(m));
