@@ -40,6 +40,7 @@ namespace MetaphysicsIndustries.Solus.Values
             _components = (IMathObject[,])components.Clone();
             ComponentType = Reals.Value;
         }
+
         public Matrix(float[,] components)
             : this(components.ToMathObjects())
         {
@@ -311,6 +312,23 @@ namespace MetaphysicsIndustries.Solus.Values
             }
 
             return (int)hash;
+        }
+    }
+
+    public static class MatrixHelper
+    {
+        public static void FillArray(this IMatrix m, float[,] values)
+        {
+            if (values == null)
+                throw new ArgumentNullException(nameof(values));
+            if (values.GetLength(0) < m.RowCount)
+                throw new ArgumentException("Array size must match row count");
+            if (values.GetLength(1) < m.ColumnCount)
+                throw new ArgumentException("Array size must match column count");
+            int r, c;
+            for (r = 0; r < m.RowCount; r++)
+            for (c = 0; c < m.ColumnCount; c++)
+                values[r, c] = m[r, c].ToNumber().Value;
         }
     }
 }

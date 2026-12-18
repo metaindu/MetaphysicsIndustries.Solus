@@ -7,7 +7,6 @@ vector and matrix arithmetic
     - >>> A := [1,0;0,1]
       >>> A^2 --> error
       This is technically valid for square matrices, in that it is equivalent to successive multiplications of A
-    - A/B should also be valid for square matrices with non-zero determinant
     - A^(-1) should also be valid for square matrices with non-zero determinant
       This can be done for arbitrary sized square matrices by converting [A | I] to reduced row-echelon form [I|A^-1]
 should Expression.Clone be shallow or deep?

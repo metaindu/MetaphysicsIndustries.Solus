@@ -308,38 +308,112 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(DivisionOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            var y = args[1].ToNumber().Value;
-            if (y == 0)
-                throw new OperandException("Division by zero");
+            var arg0 = args[0];
+            var arg1 = args[1];
 
-            if (args[0].IsIsScalar(env))
+            ISet getType(IMathObject arg, string paramName)
             {
-                var x = args[0].ToNumber().Value;
-                return (x / y).ToNumber();
+                if (Reals.Value.Contains(arg)) return Reals.Value;
+                if (AllVectors.Value.Contains(arg)) return AllVectors.Value;
+                if (AllMatrices.Value.Contains(arg)) return AllMatrices.Value;
+                throw new ArgumentException(
+                    $"Argument \"{paramName}\": " +
+                    $"unsupported type: {arg.GetMathType()}");
             }
 
-            if (args[0].IsIsVector(env))
+            var arg0Type = getType(arg0, f.Parameters[0].Name);
+            var arg1Type = getType(arg1, f.Parameters[1].Name);
+
+            Expression expr;
+            IMatrix m2;
+            IMathObject mo;
+
+            if (arg0Type == Reals.Value)
             {
-                var x = args[0].ToVector();
-                var n = x.Length;
-                var values = new float[n];
-                for (var i = 0; i < n; i++)
-                    values[i] = x[i].ToFloat() / y;
-                return new Vector(values);
+                if (arg1Type == Reals.Value)
+                {
+                    var y = args[1].ToNumber().Value;
+                    if (y == 0)
+                        throw new OperandException("Division by zero");
+                    var x = args[0].ToNumber().Value;
+                    return (x / y).ToNumber();
+                }
+
+                if (arg1Type == AllVectors.Value)
+                    throw new ArgumentException(
+                        "Cannot divide scalar by vector");
+
+                // arg1Type == AllMatrices.Value
+                // check square matrix
+                if (!SquareMatrices.Value.Contains(arg1))
+                    throw new ArgumentException(
+                        "Matrix in divisor must be square");
+                // invert
+                expr = CallFunction(
+                    MatrixInverseFunction.Value, new[] { arg1 }, env);
+                m2 = ((Literal)expr).Value.ToMatrix();
+                // multiply by scalar (maybe pass to MultiplicationOperation
+                mo = CallFunction(
+                    MultiplicationOperation.Value, new[] { arg0, m2 }, env);
+                return mo;
             }
 
-            if (args[0].IsIsMatrix(env))
+            if (arg0Type == AllVectors.Value)
             {
-                var x = args[0].ToMatrix();
-                var values = new float[x.RowCount, x.ColumnCount];
-                for (var r = 0; r < x.RowCount; r++)
-                for (var c = 0; c < x.ColumnCount; c++)
-                    values[r, c] = x[r, c].ToFloat() / y;
+                var v = arg0.ToVector();
+                if (arg1Type == Reals.Value)
+                {
+                    var y = args[1].ToNumber().Value;
+                    if (y == 0)
+                        throw new OperandException("Division by zero");
+                    var values=new float[v.Length];
+                    v.FillArray(values);
+                    for (int i = 0; i < v.Length; i++)
+                        values[i] /= y;
+
+                    return Vector.FromComponents(values);
+                }
+
+                if (arg1Type == AllVectors.Value)
+                    throw new ArgumentException(
+                        "Cannot divide vector by vector");
+                throw new ArgumentException("Cannot divide matrix by vector");
+            }
+
+            // arg0Type == AllMatrices.Value
+            var m = arg0.ToMatrix();
+            if (arg1Type == Reals.Value)
+            {
+                var y = args[1].ToNumber().Value;
+                if (y == 0)
+                    throw new OperandException("Division by zero");
+                var values=new float[m.RowCount,m.ColumnCount];
+                m.FillArray(values);
+                int r, c;
+                for (r=0;r<m.RowCount;r++)
+                for (c = 0; c < m.ColumnCount; c++)
+                    values[r, c] /= y;
+
                 return new Matrix(values);
             }
 
-            throw new InvalidOperationException(
-                $"Unrecognized argument type: {args[0].GetMathType()}");
+            if (arg1Type == AllVectors.Value)
+                throw new ArgumentException(
+                    "Cannot divide matrix by vector");
+
+            // arg1Type == AllMatrices.Value
+            // check square matrix
+            if (!SquareMatrices.Value.Contains(arg1))
+                throw new ArgumentException(
+                    "Matrix in divisor must be square");
+            // invert
+            expr = CallFunction(
+                MatrixInverseFunction.Value, new[] { arg1 }, env);
+            m2 = ((Literal)expr).Value.ToMatrix();
+            // multiply by scalar (maybe pass to MultiplicationOperation
+            mo = CallFunction(
+                MultiplicationOperation.Value, new[] { arg0, m2 }, env);
+            return mo;
         }
 
         public IMathObject CallFunction(EqualComparisonOperation f,
