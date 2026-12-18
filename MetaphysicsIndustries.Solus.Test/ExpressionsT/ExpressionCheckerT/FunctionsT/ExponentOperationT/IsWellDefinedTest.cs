@@ -21,8 +21,10 @@
  */
 
 using MetaphysicsIndustries.Solus.Evaluators;
+using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
+using MetaphysicsIndustries.Solus.Values;
 using NUnit.Framework;
 
 namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
@@ -82,6 +84,79 @@ namespace MetaphysicsIndustries.Solus.Test.ExpressionsT.ExpressionCheckerT.
             var ec = new ExpressionChecker();
             // expect
             Assert.DoesNotThrow(() => ec.IsWellDefined(expr, null));
+        }
+
+        [Test]
+        public void SquareMatrixBaseIsWellDefined()
+        {
+            // given
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(2)
+            };
+            var expr = new FunctionCall(ExponentOperation.Value, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.That(ec.IsWellDefined(expr, null), Is.True);
+        }
+
+        [Test]
+        public void SquareMatrixBaseWithNegativePowerIsWellDefined()
+        {
+            // given
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(-2)
+            };
+            var expr = new FunctionCall(ExponentOperation.Value, args);
+            var ec = new ExpressionChecker();
+            // expect
+            Assert.That(ec.IsWellDefined(expr, null), Is.True);
+        }
+
+        [Test]
+        public void NonSquareMatrixBaseThrows()
+        {
+            // given
+            var args = new Expression[]
+            {
+                new Literal(new Matrix(new float[2,3])),
+                new Literal(2)
+            };
+            var expr = new FunctionCall(ExponentOperation.Value, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo(
+                    "Argument \"a\" wrong type: expected Scalar or " +
+                    "SquareMatrix, but got Matrix(2, 3)"));
+        }
+
+        [Test]
+        public void SquareMatrixWithNonIntegerPowerThrows()
+        {
+            // given
+            var args = new Expression[]
+            {
+                new Literal(Matrix.Identity2),
+                new Literal(2.5f),
+            };
+            var expr = new FunctionCall(ExponentOperation.Value, args);
+            var ec = new ExpressionChecker();
+            // expect
+            var ex = Assert.Throws<IllDefinedException>(
+                () => ec.IsWellDefined(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo(
+                    "Non-integer powers for matrix bases are not supported"));
         }
     }
 }

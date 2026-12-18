@@ -41,8 +41,14 @@ namespace MetaphysicsIndustries.Solus.Functions
         public override ISet GetResultType(SolusEnvironment env,
             IEnumerable<ISet> argTypes)
         {
-            // TODO: square matrix
-            return Reals.Value;
+            var argTypesList = new List<ISet>(argTypes);
+            if (argTypesList[0].IsSubsetOf(Reals.Value))
+                return Reals.Value;
+            if (argTypesList[0].IsSubsetOf(SquareMatrices.Value))
+                return SquareMatrices.Value;
+            throw new ArgumentException(
+                $"Argument wrong type: expected Scala or Matrix but got " +
+                $"{argTypesList[0].GetMathType()}");
         }
         public override IFunctionType FunctionType =>
             Sets.Functions.Get(Reals.Value, Reals.Value, Reals.Value);

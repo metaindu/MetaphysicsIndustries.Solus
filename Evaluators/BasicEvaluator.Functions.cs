@@ -493,9 +493,38 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         public IMathObject CallFunction(ExponentOperation f,
             IMathObject[] args, SolusEnvironment env)
         {
-            var x = args[0].ToNumber().Value;
-            var y = args[1].ToNumber().Value;
-            return ((float)Math.Pow(x, y)).ToNumber();
+            var v0 = args[0];
+            if (SquareMatrices.Value.Contains(v0))
+            {
+                var x = args[0].ToMatrix();
+                var rv = Matrix.Identity(x.RowCount);
+                var y = (int)args[1].ToNumber().Value;
+                if (y == 0)
+                    return rv;
+                if (y < 0)
+                {
+                    x = (IMatrix)CallFunction(MatrixInverseFunction.Value,
+                        new[] { x }, env);
+                    y = -y;
+                }
+
+                int i;
+                for (i = 0; i < y; i++)
+                    rv = (Matrix)CallFunction(MultiplicationOperation.Value,
+                        new[] { rv, x }, env);
+                return rv;
+            }
+
+            if (Reals.Value.Contains(v0))
+            {
+                var x = args[0].ToNumber().Value;
+                var y = args[1].ToNumber().Value;
+                return ((float)Math.Pow(x, y)).ToNumber();
+            }
+
+            throw new ArgumentException(
+                "Argument 0 wrong type: expected SquareMatrix or Real " +
+                $"but got {v0.GetMathType()}");
         }
 
         public IMathObject CallFunction(FactorialFunction f,

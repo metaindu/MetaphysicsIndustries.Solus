@@ -485,13 +485,15 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     if (!rv) return false;
                     return true;
                 // case EqualComparisonOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
-                // case ExponentOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
-                //     if (!rv) return false;
-                //     return true;
+                case ExponentOperation ff:
+                    rv = IsWellDefinedFunctionCall(ff, args, env, expr,
+                        throws: throws);
+                    if (!rv) return false;
+                    return true;
                 // case FactorialFunction ff:
                 //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
                 //         throws: throws);
@@ -1125,7 +1127,50 @@ namespace MetaphysicsIndustries.Solus.Expressions
             List<Expression> args, SolusEnvironment env, Expression _expr,
             bool throws = true)
         {
-            throw new NotImplementedException();
+            var arg0Type = args[0].GetResultType(env);
+            var baseIsReal = arg0Type.IsSubsetOf(Reals.Value);
+            if (!baseIsReal &&
+                !arg0Type.IsSubsetOf(SquareMatrices.Value))
+            {
+                if (throws)
+                    throw new IllDefinedException(
+                        _expr,
+                        $"Argument \"{ff.Parameters[0].Name}\" wrong type: " +
+                        $"expected Scalar or SquareMatrix, but got " +
+                        $"{arg0Type.DisplayName}");
+                return false;
+            }
+
+            var arg1Type = args[1].GetResultType(env);
+
+            if (baseIsReal)
+            {
+                if (!arg1Type.IsSubsetOf(Reals.Value))
+                {
+                    if (throws)
+                        throw new IllDefinedException(
+                            _expr,
+                            $"Argument \"{ff.Parameters[1].Name}\" wrong type: " +
+                            $"expected Real, but got " +
+                            $"{arg1Type.DisplayName}");
+                    return false;
+                }
+            }
+            else
+            {
+                var power = ((Literal)args[1]).Value.ToNumber();
+                if (!Integers.Value.Contains(power))
+                {
+                    if (throws)
+                        throw new IllDefinedException(
+                            _expr,
+                            "Non-integer powers for matrix bases are not " +
+                            "supported");
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         public bool IsWellDefinedFunctionCall(FactorialFunction ff,
