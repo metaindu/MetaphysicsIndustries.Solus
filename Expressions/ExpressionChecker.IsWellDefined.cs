@@ -395,75 +395,93 @@ namespace MetaphysicsIndustries.Solus.Expressions
             switch (f)
             {
                 // case AbsoluteValueFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case AdditionOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArccosecantFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArccosineFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArccotangentFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArcsecantFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArcsineFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case Arctangent2Function ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case ArctangentFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case BitwiseAndOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case BitwiseOrOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CeilingFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CosecantFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CosineFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case CotangentFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case DistFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case DistSqFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case DivisionOperation ff:
-                    rv = IsWellDefinedFunctionCall(ff, args, expr, throws: throws);
+                    rv = IsWellDefinedFunctionCall(ff, args, env, expr,
+                        throws: throws);
                     if (!rv) return false;
                     return true;
                 // case EqualComparisonOperation ff:
@@ -475,51 +493,63 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 //     if (!rv) return false;
                 //     return true;
                 // case FactorialFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case FloorFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case GreaterThanComparisonOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case GreaterThanOrEqualComparisonOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LessThanComparisonOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LessThanOrEqualComparisonOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LoadImageFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case Log10Function ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case Log2Function ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LogarithmFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LogicalAndOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case LogicalOrOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case MaximumFiniteFunction ff:
@@ -543,32 +573,38 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     if (!rv) return false;
                     return true;
                 // case ModularDivision ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case MultiplicationOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case NaturalLogarithmFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case NegationOperation ff:
-                    rv = IsWellDefinedFunctionCall(ff, args, expr,
+                    rv = IsWellDefinedFunctionCall(ff, args, env, expr,
                         throws: throws);
                     if (!rv) return false;
                     return true;
                 // case NotEqualComparisonOperation ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case SecantFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case SineFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 case SizeFunction ff:
@@ -577,15 +613,18 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     if (!rv) return false;
                     return true;
                 // case TangentFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case UnitStepFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
                 // case UserDefinedFunction ff:
-                //     rv = IsWellDefinedFunctionCall(ff, args, throws: throws);
+                //     rv = IsWellDefinedFunctionCall(ff, args, env, _expr,
+                //         throws: throws);
                 //     if (!rv) return false;
                 //     return true;
             }
@@ -828,111 +867,129 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(AbsoluteValueFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(AdditionOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ArccosecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ArccosineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ArccotangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ArcsecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ArcsineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(Arctangent2Function ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ArctangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(BitwiseAndOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(BitwiseOrOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(CeilingFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(CosecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(CosineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(CotangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(DistFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(DistSqFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(DivisionOperation ff,
-            List<Expression> args, Expression _expr, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
-            var arg0Type = args[0].GetResultType(null);
+            var arg0Type = args[0].GetResultType(env);
             if (!arg0Type.IsSubsetOf(Reals.Value) &&
                 !arg0Type.IsSubsetOf(AllVectors.Value) &&
                 !arg0Type.IsSubsetOf(AllMatrices.Value))
@@ -945,7 +1002,7 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 return false;
             }
 
-            var arg1Type = args[1].GetResultType(null);
+            var arg1Type = args[1].GetResultType(env);
             if (arg0Type.IsSubsetOf(Reals.Value))
             {
                 if (arg1Type.IsSubsetOf(Reals.Value))
@@ -1058,31 +1115,36 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(EqualComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(ExponentOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(FactorialFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(FloorFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(GreaterThanComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
@@ -1095,7 +1157,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(LessThanComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
@@ -1108,37 +1171,43 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(LoadImageFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(Log10Function ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(Log2Function ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(LogarithmFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(LogicalAndOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(LogicalOrOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
@@ -1248,27 +1317,31 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(ModularDivision ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(MultiplicationOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(NaturalLogarithmFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(NegationOperation ff,
-            List<Expression> args, Expression _expr, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
-            var argType = args[0].GetResultType(null);
+            var argType = args[0].GetResultType(env);
             if (!argType.IsSubsetOf(Reals.Value) &&
                 !argType.IsSubsetOf(AllVectors.Value) &&
                 !argType.IsSubsetOf(AllMatrices.Value))
@@ -1285,19 +1358,22 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(NotEqualComparisonOperation ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(SecantFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(SineFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
@@ -1331,19 +1407,22 @@ namespace MetaphysicsIndustries.Solus.Expressions
         }
 
         public bool IsWellDefinedFunctionCall(TangentFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(UnitStepFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
 
         public bool IsWellDefinedFunctionCall(UserDefinedFunction ff,
-            List<Expression> args, bool throws = true)
+            List<Expression> args, SolusEnvironment env, Expression _expr,
+            bool throws = true)
         {
             throw new NotImplementedException();
         }
