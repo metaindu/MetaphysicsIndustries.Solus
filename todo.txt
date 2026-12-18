@@ -3,12 +3,7 @@ vector and matrix arithmetic
     - >>> g(y:VectorR2) := [1,2]
       g(y) := [ 1, 2]
       >>> g([3,4])
-      {X:1 Y:2}
-    - >>> A := [1,0;0,1]
-      >>> A^2 --> error
-      This is technically valid for square matrices, in that it is equivalent to successive multiplications of A
-    - A^(-1) should also be valid for square matrices with non-zero determinant
-      This can be done for arbitrary sized square matrices by converting [A | I] to reduced row-echelon form [I|A^-1]
+      {X:1 Y:2}  # inconsistent syntax
     - A^±N will NOT work if N is not an integer
     - sqrt(A) is complicated. It has more than one valid result. Something like 2^N valid answers, where N is the size of the matrix
 should Expression.Clone be shallow or deep?
