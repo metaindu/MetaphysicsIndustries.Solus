@@ -45,7 +45,7 @@ namespace MetaphysicsIndustries.Solus.Functions
             if (argTypesList[0].IsSubsetOf(Reals.Value))
                 return Reals.Value;
             if (argTypesList[0].IsSubsetOf(SquareMatrices.Value))
-                return SquareMatrices.Value;
+                return argTypesList[0];
             throw new ArgumentException(
                 $"Argument wrong type: expected Scala or Matrix but got " +
                 $"{argTypesList[0].GetMathType()}");
