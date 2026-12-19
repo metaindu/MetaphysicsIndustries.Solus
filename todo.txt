@@ -58,7 +58,33 @@ tensors of rank 3 or more
     including syntax
 piece-wise functions
 parametric expressions, e.g. "sin(x) for 0<=x<2*pi" or "dist(r) for r in R"
+    f(i) for i=[0..n]
+    f(x) for 3<x<6
+    f(a) for a in A
+        A can be a set, an interval, a sequence
 sequences
+    seq([1,2,3...])
+    seq(1,2,3...)
+        variadic function
+    seq(x^2 for x in [1,2,3,4])
+    seq(x^2 for x in [1..100])
+    seq(f(x) for x in S)
+    seq(f(x) for x in {1,2,3})  # ordering would be arbitrary, probably not
+                                # what users want
+    integer sequence: "[1..100]", like we use in ligra
+    open/closed integer sequence?
+        "[1..100)"
+        "(1..100]"
+        "(1..100)"
+        I'm not quite sold on this. giza would probably handle the temporary
+            ambiguity between the opening delimiter and "..".
+        But if we put more complicated expressions than just integer literals,
+            there's a lot more potential ambiguity there. it would need more
+            investigation
+    ambiguity from more complex expressions, even nesting?
+        "[1..[4..8][1]]"
+        I _think_ that if it's an infix notation bookended by delimiters it
+                _should_ be ok. maybe.
 color value
     ToRGB
     ToHSV
