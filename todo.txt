@@ -85,6 +85,23 @@ sequences
         "[1..[4..8][1]]"
         I _think_ that if it's an infix notation bookended by delimiters it
                 _should_ be ok. maybe.
+    sequence of a particular type
+        sequence of reals
+        sequence of vectors
+        sequence of sequences
+        sequence of sequence of integers
+        sequence of sequence of functions from A to sequences of B
+        don't try to use C# generics for this. we need to ad this kind of
+            generics to the solus type system. probably should use properties
+            tied to the object, to go along with the "arbitrary rules for
+            function arguments" above.
+        what if we explicitly declare a thing a sequence of eg rationals, but
+            it only has integers in it?
+        nah, that shouldn't really be an issue. declared element type would be
+            for establishing guards, eg function parameter types.
+        so we'll likely need both things: explicitly denoting a sequence of a
+            certain set of objects, plus a run-time determination of whether a
+            given sequence has only elements that are members of a given set
 color value
     ToRGB
     ToHSV
