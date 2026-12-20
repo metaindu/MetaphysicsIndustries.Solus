@@ -102,6 +102,7 @@ sequences
         so we'll likely need both things: explicitly denoting a sequence of a
             certain set of objects, plus a run-time determination of whether a
             given sequence has only elements that are members of a given set
+    component access: seq(...)[i]
 color value
     ToRGB
     ToHSV
