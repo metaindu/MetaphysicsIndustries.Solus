@@ -151,3 +151,7 @@ auto-unpack vector to multiple function arguments
 
 better error messages
     show the exact sub-expression that had the problem
+
+expression printer
+    the repl should use a purpose-built class to convert expressions and
+        objects into strings, instead of relying on ToString
