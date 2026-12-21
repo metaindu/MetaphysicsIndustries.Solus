@@ -94,6 +94,7 @@ public readonly struct Sequence : IMathObject, IEquatable<Sequence>
     public bool? IsFunction(SolusEnvironment env) => false;
     public bool? IsExpression(SolusEnvironment env) => false;
     public bool? IsSet(SolusEnvironment env) => false;
+    public bool? IsSequence(SolusEnvironment env) => true;
 
     public bool IsConcrete => true;
     public string DocString => "An orderly sequence of objects";

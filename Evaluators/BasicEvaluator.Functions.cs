@@ -1135,6 +1135,12 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                 ((float)(1 / Math.Cos(args[0].ToNumber().Value))).ToNumber();
         }
 
+        public IMathObject CallFunction(SeqFunction f, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            return new Sequence(args);
+        }
+
         public IMathObject CallFunction(SineFunction f, IMathObject[] args,
             SolusEnvironment env)
         {

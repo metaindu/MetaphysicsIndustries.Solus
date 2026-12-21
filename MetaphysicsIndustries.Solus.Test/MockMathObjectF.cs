@@ -40,6 +40,7 @@ namespace MetaphysicsIndustries.Solus.Test
             Func<SolusEnvironment, bool?> isFunctionF = null,
             Func<SolusEnvironment, bool?> isExpressionF = null,
             Func<SolusEnvironment, bool?> isSetF = null,
+            Func<SolusEnvironment, bool?> isSequenceF = null,
             bool isConcreteV = false,
             string docStringV = "")
         {
@@ -56,6 +57,7 @@ namespace MetaphysicsIndustries.Solus.Test
             IsFunctionF = isFunctionF;
             IsExpressionF = isExpressionF;
             IsSetF = isSetF;
+            IsSequenceF = isSequenceF;
             IsConcreteV = isConcreteV;
             DocStringV = docStringV;
         }
@@ -148,6 +150,13 @@ namespace MetaphysicsIndustries.Solus.Test
         public bool? IsSet(SolusEnvironment env)
         {
             if (IsSetF != null) return IsSetF(env);
+            throw new NotImplementedException();
+        }
+
+        public Func<SolusEnvironment, bool?> IsSequenceF;
+        public bool? IsSequence(SolusEnvironment env)
+        {
+            if (IsSequenceF != null) return IsSequenceF(env);
             throw new NotImplementedException();
         }
 

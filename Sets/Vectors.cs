@@ -85,6 +85,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString =>
@@ -127,6 +128,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
         public string DocString => "The set of all vectors of any dimension";
         public string DisplayName => "Vector";

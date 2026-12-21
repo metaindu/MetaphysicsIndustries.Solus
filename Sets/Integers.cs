@@ -63,6 +63,7 @@ public class Integers : ISet
     public bool? IsFunction(SolusEnvironment env) => false;
     public bool? IsExpression(SolusEnvironment env) => false;
     public bool? IsSet(SolusEnvironment env) => true;
+    public bool? IsSequence(SolusEnvironment env) => false;
     public bool IsConcrete => true;
 
     public string DocString => "The integers, ℤ";

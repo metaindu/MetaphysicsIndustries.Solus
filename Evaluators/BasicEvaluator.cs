@@ -181,6 +181,8 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                     return CallFunction(ff, args, env);
                 case SecantFunction ff:
                     return CallFunction(ff, args, env);
+                case SeqFunction ff:
+                    return CallFunction(ff, args, env);
                 case SineFunction ff:
                     return CallFunction(ff, args, env);
                 case SizeFunction ff:

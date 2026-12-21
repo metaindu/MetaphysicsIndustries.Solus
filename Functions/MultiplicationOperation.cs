@@ -414,6 +414,7 @@ namespace MetaphysicsIndustries.Solus.Functions
             public bool? IsFunction(SolusEnvironment env) => false;
             public bool? IsExpression(SolusEnvironment env) => false;
             public bool? IsSet(SolusEnvironment env) => true;
+            public bool? IsSequence(SolusEnvironment env) => false;
             public bool IsConcrete => true;
 
             private string _docString = null;
