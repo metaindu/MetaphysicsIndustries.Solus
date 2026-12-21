@@ -334,7 +334,6 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             var arg0Type = getType(arg0, f.Parameters[0].Name);
             var arg1Type = getType(arg1, f.Parameters[1].Name);
 
-            Expression expr;
             IMatrix m2;
             IMathObject mo;
 

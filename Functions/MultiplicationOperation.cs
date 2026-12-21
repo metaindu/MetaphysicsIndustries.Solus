@@ -56,11 +56,6 @@ namespace MetaphysicsIndustries.Solus.Functions
             IList<Expression> arguments, SolusEnvironment env)
         {
             var rv = new List<List<Expression>>();
-            var hasMatrix = false;
-            var hasVector = false;
-            var hasScalar = false;
-            var nonScalars = new List<ISet>();
-            ISet scalarType = null;
             int i;
 
             rv.Add(new());

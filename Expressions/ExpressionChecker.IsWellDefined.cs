@@ -335,29 +335,18 @@ namespace MetaphysicsIndustries.Solus.Expressions
                     return false;
                 }
 
-                var hasMatrix = false;
-                var hasVector = false;
-                var hasScalar = false;
-                var nonScalars = new List<ISet>();
-                ISet scalarType = null;
                 for (i = 0; i < expr.Arguments.Count; i++)
                 {
                     var arg = expr.Arguments[i];
                     var argType = arg.GetResultType(env);
                     if (argType.IsSubsetOf(Reals.Value))
                     {
-                        hasScalar = true;
-                        scalarType = argType;
                     }
                     else if (argType.IsSubsetOf(AllVectors.Value))
                     {
-                        hasVector = true;
-                        nonScalars.Add(argType);
                     }
                     else if (argType.IsSubsetOf(AllMatrices.Value))
                     {
-                        hasMatrix = true;
-                        nonScalars.Add(argType);
                     }
                     else
                     {
