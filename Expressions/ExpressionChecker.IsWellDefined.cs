@@ -82,7 +82,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
         {
             var exprResultType = expr.Expr.GetResultType(env);
             if (!exprResultType.IsSubsetOf(Tensors.Value) &&
-                !exprResultType.IsSubsetOf(Strings.Value))
+                !exprResultType.IsSubsetOf(Strings.Value) &&
+                !exprResultType.IsSubsetOf(Sequences.Value))
             {
                 if (throws)
                     throw new TypeException(null,
@@ -131,6 +132,16 @@ namespace MetaphysicsIndustries.Solus.Expressions
             else if (exprResultType.IsSubsetOf(AllMatrices.Value))
             {
                 if (expr.Indexes.Count != 2)
+                {
+                    if (throws)
+                        throw new TypeException(null,
+                            "Wrong number of indexes for the expression");
+                    return false;
+                }
+            }
+            else if (exprResultType.IsSubsetOf(Sequences.Value))
+            {
+                if (expr.Indexes.Count != 1)
                 {
                     if (throws)
                         throw new TypeException(null,
@@ -189,7 +200,8 @@ namespace MetaphysicsIndustries.Solus.Expressions
                 }
 
                 if (i == 0 && exprResultType is Strings)
-                    if (vi >= exprValue.ToStringValue().Length)
+                    if (exprValue != null &&
+                        vi >= exprValue.ToStringValue().Length)
                     {
                         if (throws)
                             throw new IndexException(
@@ -225,6 +237,16 @@ namespace MetaphysicsIndustries.Solus.Expressions
                                     " the matrix");
                             return false;
                         }
+                    }
+
+                if (i == 0 && exprResultType is Sequences sq)
+                    if (exprValue != null &&
+                        vi >= exprValue.ToSequence().Count)
+                    {
+                        if (throws)
+                            throw new IndexException(
+                                "Index exceeds the size of the sequence");
+                        return false;
                     }
             }
 

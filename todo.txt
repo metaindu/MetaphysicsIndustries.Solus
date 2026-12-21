@@ -63,9 +63,6 @@ parametric expressions, e.g. "sin(x) for 0<=x<2*pi" or "dist(r) for r in R"
     f(a) for a in A
         A can be a set, an interval, a sequence
 sequences
-    seq([1,2,3...])
-    seq(1,2,3...)
-        variadic function
     seq(x^2 for x in [1,2,3,4])
     seq(x^2 for x in [1..100])
     seq(f(x) for x in S)
@@ -102,7 +99,6 @@ sequences
         so we'll likely need both things: explicitly denoting a sequence of a
             certain set of objects, plus a run-time determination of whether a
             given sequence has only elements that are members of a given set
-    component access: seq(...)[i]
 color value
     ToRGB
     ToHSV

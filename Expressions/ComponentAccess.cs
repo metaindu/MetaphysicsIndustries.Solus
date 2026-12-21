@@ -102,6 +102,13 @@ namespace MetaphysicsIndustries.Solus.Expressions
                             return new Literal(
                                 sv.GetComponent(intIndexes[0]));
                     }
+                    else if (v is Sequence seq)
+                    {
+                        if (intIndexes.Length == 1 &&
+                            intIndexes[0] < seq.Count)
+                            return new Literal(
+                                seq.GetElement(intIndexes[0]));
+                    }
                 }
                 else if (expr is TensorExpression te2)
                 {

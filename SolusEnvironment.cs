@@ -107,6 +107,7 @@ namespace MetaphysicsIndustries.Solus
             SetVariable("Interval", Intervals.Value);
             SetVariable("String", Strings.Value);
             SetVariable("Set", Sets.Sets.Value);
+            SetVariable("Sequence", Sequences.Value);
             SetVariable("Vector", AllVectors.Value);
             SetVariable("VectorR2", Vectors.R2);
             SetVariable("VectorR3", Vectors.R3);
