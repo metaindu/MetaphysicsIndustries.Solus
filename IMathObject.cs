@@ -38,6 +38,7 @@ namespace MetaphysicsIndustries.Solus
         bool? IsFunction(SolusEnvironment env);
         bool? IsExpression(SolusEnvironment env);
         bool? IsSet(SolusEnvironment env);
+        bool? IsSequence(SolusEnvironment env);
 
         bool IsConcrete { get; }
 

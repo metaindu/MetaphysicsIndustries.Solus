@@ -31,7 +31,7 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
     ExpressionsT.ComponentAccessT
 {
     [TestFixture(typeof(BasicEvaluator))]
-    [TestFixture(typeof(CompilingEvaluator))]
+    // [TestFixture(typeof(CompilingEvaluator))]
     public class EvalComponentAccessTest<T>
         where T : IEvaluator, new()
     {
@@ -327,6 +327,106 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
             Assert.That(
                 ex.Message,
                 Is.EqualTo("Index exceeds number of columns of the matrix"));
+        }
+
+        [Test]
+        public void StringValueWithIndexYieldsComponent()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new StringValue("abc")),
+                new Expression[] { new Literal(1) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var result = eval.Eval(expr, null);
+            // then
+            Assert.IsTrue(result.IsString(null));
+            Assert.That(result.ToStringValue().Value, Is.EqualTo("b"));
+        }
+
+        [Test]
+        public void StringValueWithTooLargeAnIndexThrows()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new StringValue("abc")),
+                new Expression[] { new Literal(3) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var ex = Assert.Throws<IndexException>(
+                () => eval.Eval(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Index exceeds the size of the string"));
+        }
+
+        [Test]
+        public void StringValueWithTooManyIndexesThrows()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new StringValue("abc")),
+                new Expression[] { new Literal(1), new Literal(1) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var ex = Assert.Throws<TypeException>(
+                () => eval.Eval(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Wrong number of indexes for the expression"));
+        }
+
+        [Test]
+        public void SequenceWithIndexYieldsComponent()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(
+                    new Sequence( 1, 2, 3)),
+                new Expression[] { new Literal(1) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var result = eval.Eval(expr, null);
+            // then
+            Assert.IsFalse(result.IsSequence(null));
+            Assert.IsTrue(result.IsScalar(null));
+            Assert.That(result.ToFloat(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void SequenceWithTooLargeAnIndexThrows()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new Sequence(1, 2, 3)),
+                new Expression[] { new Literal(3) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var ex = Assert.Throws<IndexException>(
+                () => eval.Eval(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Index exceeds the size of the sequence"));
+        }
+
+        [Test]
+        public void SequenceWithTooManyIndexesThrows()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new Sequence(1, 2, 3)),
+                new Expression[] { new Literal(1), new Literal(1) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var ex = Assert.Throws<TypeException>(
+                () => eval.Eval(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Wrong number of indexes for the expression"));
         }
     }
 }

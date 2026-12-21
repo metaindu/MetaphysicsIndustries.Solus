@@ -57,6 +57,7 @@ namespace MetaphysicsIndustries.Solus.Values
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => false;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public int Length => Value?.Length ?? 0;
@@ -66,5 +67,8 @@ namespace MetaphysicsIndustries.Solus.Values
         {
             return $"\"{Value}\"";
         }
+
+        public StringValue GetComponent(int index) =>
+            Value[index].ToStringValue();
     }
 }

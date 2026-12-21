@@ -141,6 +141,7 @@ namespace MetaphysicsIndustries.Solus.Functions
         public bool? IsFunction(SolusEnvironment env) => true;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => false;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public virtual bool IsCommutative => false;

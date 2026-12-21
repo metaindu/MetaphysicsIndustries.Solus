@@ -56,11 +56,6 @@ namespace MetaphysicsIndustries.Solus.Functions
             IList<Expression> arguments, SolusEnvironment env)
         {
             var rv = new List<List<Expression>>();
-            var hasMatrix = false;
-            var hasVector = false;
-            var hasScalar = false;
-            var nonScalars = new List<ISet>();
-            ISet scalarType = null;
             int i;
 
             rv.Add(new());
@@ -414,9 +409,8 @@ namespace MetaphysicsIndustries.Solus.Functions
             public bool? IsFunction(SolusEnvironment env) => false;
             public bool? IsExpression(SolusEnvironment env) => false;
             public bool? IsSet(SolusEnvironment env) => true;
+            public bool? IsSequence(SolusEnvironment env) => false;
             public bool IsConcrete => true;
-
-            private string _docString = null;
 
             public string DocString => "TODO";
                 // "The union of the set of all variadic functions of " +

@@ -107,6 +107,13 @@ namespace MetaphysicsIndustries.Solus
             return iss.HasValue && iss.Value;
         }
 
+        public static bool IsIsSequence(this IMathObject mo,
+            SolusEnvironment env)
+        {
+            var iss = mo.IsSequence(env);
+            return iss.HasValue && iss.Value;
+        }
+
         public static Number ToNumber(this IMathObject mo) => (Number) mo;
 
         public static StringValue ToStringValue(this IMathObject mo) =>
@@ -150,6 +157,9 @@ namespace MetaphysicsIndustries.Solus
             (Interval)mo;
 
         public static ISet ToSet(this IMathObject mo) => (ISet)mo;
+
+        public static Sequence ToSequence(this IMathObject mo) =>
+            (Sequence)mo;
 
         public static ISet GetMathType(this IMathObject mo)
         {
@@ -223,6 +233,9 @@ namespace MetaphysicsIndustries.Solus
 
             if (Sets.Sets.Value.Contains(mo))
                 return Sets.Sets.Value;
+
+            if (Sequences.Value.Contains(mo))
+                return Sequences.Value;
 
             if (Sets.Expressions.Value.Contains(mo))
             {

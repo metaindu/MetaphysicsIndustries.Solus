@@ -68,7 +68,7 @@ namespace MetaphysicsIndustries.Solus.Test.EnvironmentT
             // when
             var result = new SolusEnvironment(useDefaults: true);
             // then
-            Assert.That(result.CountVariables(), Is.EqualTo(55));
+            Assert.That(result.CountVariables(), Is.EqualTo(58));
             // and
             var vars = result.GetVariableNames().ToList();
             Assert.Contains("sin", vars);
@@ -104,12 +104,17 @@ namespace MetaphysicsIndustries.Solus.Test.EnvironmentT
             Assert.Contains("is_well_defined", vars);
             Assert.Contains("is_well_formed", vars);
             Assert.Contains("parse_expr", vars);
+            Assert.Contains("inverse", vars);
+            Assert.Contains("det", vars);
+            Assert.Contains("seq", vars);
+            Assert.Contains("concat", vars);
             // and
             Assert.Contains("Real", vars);
             Assert.Contains("Boolean", vars);
             Assert.Contains("Interval", vars);
             Assert.Contains("String", vars);
             Assert.Contains("Set", vars);
+            Assert.Contains("Sequence", vars);
             Assert.Contains("Vector", vars);
             Assert.Contains("VectorR2", vars);
             Assert.Contains("VectorR3", vars);
@@ -126,9 +131,6 @@ namespace MetaphysicsIndustries.Solus.Test.EnvironmentT
             // and
             Assert.Contains("true", vars);
             Assert.Contains("false", vars);
-            // and
-            Assert.Contains("inverse", vars);
-            Assert.Contains("det", vars);
         }
     }
 }

@@ -21,6 +21,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
@@ -185,6 +186,15 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             return ((float)Math.Ceiling(args[0].ToNumber().Value)).ToNumber();
         }
 
+        public IMathObject CallFunction(ConcatFunction f, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            var sb = new StringBuilder();
+            foreach (var arg in args)
+                sb.Append(arg.ToStringValue().Value);
+            return new StringValue(sb.ToString());
+        }
+
         public IMathObject CallFunction(CosecantFunction f,
             IMathObject[] args, SolusEnvironment env)
         {
@@ -324,7 +334,6 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             var arg0Type = getType(arg0, f.Parameters[0].Name);
             var arg1Type = getType(arg1, f.Parameters[1].Name);
 
-            Expression expr;
             IMatrix m2;
             IMathObject mo;
 
@@ -1133,6 +1142,12 @@ namespace MetaphysicsIndustries.Solus.Evaluators
         {
             return
                 ((float)(1 / Math.Cos(args[0].ToNumber().Value))).ToNumber();
+        }
+
+        public IMathObject CallFunction(SeqFunction f, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            return new Sequence(args);
         }
 
         public IMathObject CallFunction(SineFunction f, IMathObject[] args,

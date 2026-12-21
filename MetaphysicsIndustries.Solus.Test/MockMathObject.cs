@@ -38,6 +38,7 @@ namespace MetaphysicsIndustries.Solus.Test
             bool isFunction = false,
             bool isExpression = false,
             bool isSet = false,
+            bool isSequence = false,
             bool isConcrete = false,
             string docString = "")
         {
@@ -54,6 +55,7 @@ namespace MetaphysicsIndustries.Solus.Test
             _isFunction = isFunction;
             _isExpression = isExpression;
             _isSet = isSet;
+            _isSequence = isSequence;
             _isConcrete = isConcrete;
             _docString = docString;
         }
@@ -105,6 +107,9 @@ namespace MetaphysicsIndustries.Solus.Test
 
         private readonly bool? _isSet;
         public bool? IsSet(SolusEnvironment env) => _isSet;
+
+        private readonly bool? _isSequence;
+        public bool? IsSequence(SolusEnvironment env) => _isSequence;
 
         private readonly bool _isConcrete;
         public bool IsConcrete => _isConcrete;

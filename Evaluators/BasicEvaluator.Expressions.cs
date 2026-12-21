@@ -60,6 +60,11 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                         throw new OperandException(
                             "Wrong number of indexes for the expression");
                     break;
+                case Sequence sq:
+                    if (expr.Indexes.Count != 1)
+                        throw new OperandException(
+                            "Wrong number of indexes for the expression");
+                    break;
                 default:
                     throw new OperandException(
                         "Unable to get components from expression, " +
@@ -108,6 +113,11 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                             "Index exceeds number of columns of the matrix");
                     return m.GetComponent(_componentAccessIndexesCache[0],
                         _componentAccessIndexesCache[1]);
+                case Sequence v:
+                    if (_componentAccessIndexesCache[0] >= v.Count)
+                        throw new IndexException(
+                            "Index exceeds the size of the sequence");
+                    return v[_componentAccessIndexesCache[0]];
             }
 
             throw new OperandException("Unknown");

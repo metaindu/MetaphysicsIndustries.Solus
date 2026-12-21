@@ -52,6 +52,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of expressions";
@@ -89,6 +90,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of component access expressions";
@@ -125,6 +127,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of function calls";
@@ -162,6 +165,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of interval expressions";
@@ -198,6 +202,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of literal expressions";
@@ -235,6 +240,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of tensor expressions";
@@ -273,6 +279,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of matrix expressions";
@@ -311,6 +318,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of vector expressions";
@@ -348,6 +356,7 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsFunction(SolusEnvironment env) => false;
         public bool? IsExpression(SolusEnvironment env) => false;
         public bool? IsSet(SolusEnvironment env) => true;
+        public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
         public string DocString => "The set of variable access expressions";
