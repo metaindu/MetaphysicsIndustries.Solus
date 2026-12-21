@@ -27,6 +27,7 @@ using System.Linq;
 using System.Text;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Sets;
+using MetaphysicsIndustries.Solus.Values;
 
 namespace MetaphysicsIndustries.Solus.Expressions
 {
@@ -93,6 +94,13 @@ namespace MetaphysicsIndustries.Solus.Expressions
                             intIndexes[1] < m.ColumnCount)
                             return new Literal(
                                 m.GetComponent(intIndexes[0], intIndexes[1]));
+                    }
+                    else if (v is StringValue sv)
+                    {
+                        if (intIndexes.Length == 1 &&
+                            intIndexes[0] < sv.Length)
+                            return new Literal(
+                                sv.GetComponent(intIndexes[0]));
                     }
                 }
                 else if (expr is TensorExpression te2)

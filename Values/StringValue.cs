@@ -67,5 +67,8 @@ namespace MetaphysicsIndustries.Solus.Values
         {
             return $"\"{Value}\"";
         }
+
+        public StringValue GetComponent(int index) =>
+            Value[index].ToStringValue();
     }
 }

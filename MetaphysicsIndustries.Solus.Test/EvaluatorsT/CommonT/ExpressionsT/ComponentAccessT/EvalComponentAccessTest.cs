@@ -328,5 +328,54 @@ namespace MetaphysicsIndustries.Solus.Test.EvaluatorsT.CommonT.
                 ex.Message,
                 Is.EqualTo("Index exceeds number of columns of the matrix"));
         }
+
+        [Test]
+        public void StringValueWithIndexYieldsComponent()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new StringValue("abc")),
+                new Expression[] { new Literal(1) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var result = eval.Eval(expr, null);
+            // then
+            Assert.IsTrue(result.IsString(null));
+            Assert.That(result.ToStringValue().Value, Is.EqualTo("b"));
+        }
+
+        [Test]
+        public void StringValueWithTooLargeAnIndexThrows()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new StringValue("abc")),
+                new Expression[] { new Literal(3) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var ex = Assert.Throws<IndexException>(
+                () => eval.Eval(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Index exceeds the size of the string"));
+        }
+
+        [Test]
+        public void StringValueWithTooManyIndexesThrows()
+        {
+            // given
+            var expr = new ComponentAccess(
+                new Literal(new StringValue("abc")),
+                new Expression[] { new Literal(1), new Literal(1) });
+            var eval = Util.CreateEvaluator<T>();
+            // when
+            var ex = Assert.Throws<TypeException>(
+                () => eval.Eval(expr, null));
+            // and
+            Assert.That(
+                ex.Message,
+                Is.EqualTo("Wrong number of indexes for the expression"));
+        }
     }
 }
