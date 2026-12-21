@@ -74,7 +74,7 @@ integer sequence: "[1..100]", like we use in ligra
         "(1..100]"
         "(1..100)"
         I'm not quite sold on this. giza would probably handle the temporary
-            ambiguity between the opening delimiter and "..".
+            ambiguity between the opening delimiter and "..". probably.
         But if we put more complicated expressions than just integer literals,
             there's a lot more potential ambiguity there. it would need more
             investigation
