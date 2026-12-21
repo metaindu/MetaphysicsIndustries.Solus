@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace MetaphysicsIndustries.Solus.Values;
 
@@ -47,6 +48,23 @@ public readonly struct Sequence : IMathObject, IEquatable<Sequence>
     public IMathObject this[int index] => Values[index];
     public IMathObject GetElement(int index) => Values[index];
     public int Count => Values.Count;
+
+    public override string ToString()
+    {
+        var sb = new StringBuilder();
+        sb.Append("seq(");
+        bool first = true;
+        foreach (var v in Values)
+        {
+            if (!first)
+                sb.Append(", ");
+            first = false;
+            sb.Append(v);
+        }
+
+        sb.Append(")");
+        return sb.ToString();
+    }
 
     public override bool Equals(object obj)
     {
