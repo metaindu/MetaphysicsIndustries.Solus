@@ -393,8 +393,6 @@ namespace MetaphysicsIndustries.Solus.Sets
         public bool? IsSequence(SolusEnvironment env) => false;
         public bool IsConcrete => true;
 
-        private string _docString = null;
-
         public string DocString =>
             "The set of all variadic functions taking parameters of " +
             $"{ParameterType.DisplayName} and returning " +

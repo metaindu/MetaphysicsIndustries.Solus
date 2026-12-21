@@ -412,8 +412,6 @@ namespace MetaphysicsIndustries.Solus.Functions
             public bool? IsSequence(SolusEnvironment env) => false;
             public bool IsConcrete => true;
 
-            private string _docString = null;
-
             public string DocString => "TODO";
                 // "The union of the set of all variadic functions of " +
                 // "minimum two real arguments and returning reals, with the " +
