@@ -94,6 +94,7 @@ namespace MetaphysicsIndustries.Solus
                 MatrixInverseFunction.Value,
                 DeterminantFunction.Value,
                 SeqFunction.Value,
+                ConcatFunction.Value,
             };
 
             foreach (var func in functions)

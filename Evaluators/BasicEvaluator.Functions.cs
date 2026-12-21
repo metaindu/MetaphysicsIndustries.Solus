@@ -21,6 +21,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text;
 using MetaphysicsIndustries.Solus.Exceptions;
 using MetaphysicsIndustries.Solus.Expressions;
 using MetaphysicsIndustries.Solus.Functions;
@@ -183,6 +184,15 @@ namespace MetaphysicsIndustries.Solus.Evaluators
             IMathObject[] args, SolusEnvironment env)
         {
             return ((float)Math.Ceiling(args[0].ToNumber().Value)).ToNumber();
+        }
+
+        public IMathObject CallFunction(ConcatFunction f, IMathObject[] args,
+            SolusEnvironment env)
+        {
+            var sb = new StringBuilder();
+            foreach (var arg in args)
+                sb.Append(arg.ToStringValue().Value);
+            return new StringValue(sb.ToString());
         }
 
         public IMathObject CallFunction(CosecantFunction f,

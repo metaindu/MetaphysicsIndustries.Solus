@@ -105,6 +105,8 @@ namespace MetaphysicsIndustries.Solus.Evaluators
                     return CallFunction(ff, args, env);
                 case CeilingFunction ff:
                     return CallFunction(ff, args, env);
+                case ConcatFunction ff:
+                    return CallFunction(ff, args, env);
                 case CosecantFunction ff:
                     return CallFunction(ff, args, env);
                 case CosineFunction ff:
